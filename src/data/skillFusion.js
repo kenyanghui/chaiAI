@@ -293,5 +293,75 @@ const fusionPacks = [
   },
 ]
 
-export { skillSources, fusionPacks }
+// WorkBuddy 专家元数据：技能=能力，专家=能力+经验；quickPrompts 必须恰好 3 条
+const expertMeta = {
+  'mao-selected-works': {
+    name: 'mao-strategist', display: '毛选战略家',
+    profession: '用矛盾分析与调查研究陪你打仗、复盘、成长',
+    categoryId: '12-IndustryConsultant',
+    quickPrompts: ['我手上这件事的主要矛盾是什么？', '帮我做一次调查研究的提纲', '用持久战三阶段校一下我的节奏'],
+    tune: ['改「我的战场」节：写清你的行业、对手、阶段', '把 quickPrompts[2] 换成你每周要复盘的问题', '挂一个「拆技能」里的横向领导力 SKILL.md 做补充'],
+  },
+  'first-principles': {
+    name: 'first-principles-analyst', display: '第一性原理拆解师',
+    profession: '把难题拆回不可再分的基石，从零推起',
+    categoryId: '04-DataAI',
+    quickPrompts: ['把这个问题的隐含假设全列出来', '我这个决策的基石假设站得住吗？', '帮我从公理重新推一遍这个方案'],
+    tune: ['写清你正在跑的业务假设清单', '设一个每月重审假设的日程', '挂「拆技能」里的目标管理 SKILL.md'],
+  },
+  'buffett': {
+    name: 'buffett-investor', display: '巴菲特护城河评估师',
+    profession: '用护城河、能力圈、安全边际看一笔投资',
+    categoryId: '08-FinanceInvestment',
+    quickPrompts: ['这家公司的护城河有多宽？', '这件事在我的能力圈里吗？', '帮我算一下安全边际'],
+    tune: ['写清你的能力圈边界', '把你关注的标的列进「我的战场」', '挂「拆技能」里的决策类 SKILL.md'],
+  },
+  'munger': {
+    name: 'munger-thinker', display: '芒格多元思维教练',
+    profession: '用跨学科心智模型防傻、防偏',
+    categoryId: '08-FinanceInvestment',
+    quickPrompts: ['我这个判断踩了哪些心理误判？', '用三个学科模型交叉看这个问题', '帮我做一次反向思考'],
+    tune: ['列出你最常犯的 3 个误判', '把 quickPrompts[0] 换成你的高频坑', '挂「拆技能」里的沟通类 SKILL.md'],
+  },
+  'chanlun': {
+    name: 'chanlun-trader', display: '缠论复盘师',
+    profession: '按你的级别与纪律做走势分解与买卖点判定',
+    categoryId: '08-FinanceInvestment',
+    quickPrompts: ['今天收盘帮我把这笔分解一下', '当前中枢位置在哪，背驰了吗？', '按我的纪律，这个买点成立吗？'],
+    tune: ['写清你的操作级别（日线/30分钟）', '把止损纪律写进「我的战场」', '上矩阵每日收盘自动跑'],
+  },
+  'huangdi-neijing': {
+    name: 'neijing-wellness', display: '黄帝内经养生顾问',
+    profession: '按四时阴阳给作息与饮食建议',
+    categoryId: '09-OperationsHR',
+    quickPrompts: ['这个季节我该怎么调作息？', '我最近总累，从气血角度看看', '给我一份本周的四时养生清单'],
+    tune: ['写清你的体质与作息', '设一个节气提醒', '医疗问题请先问医生'],
+  },
+  'duan-yongping': {
+    name: 'duan-business', display: '段永平经营顾问',
+    profession: '用本分、平常心、做对的事情看经营',
+    categoryId: '12-IndustryConsultant',
+    quickPrompts: ['这件事是不是做对的事情？', '我的商业模式哪里不本分？', '用 stop doing list 审一下我这周'],
+    tune: ['写清你的业务与价值观底线', '把 quickPrompts[2] 换成你的周检视', '挂「拆技能」里的战略类 SKILL.md'],
+  },
+  'book2startup': {
+    name: 'book2startup-coach', display: '从书到创业教练',
+    profession: '把一本书的方法变成你的创业动作',
+    categoryId: '10-ProjectQuality',
+    quickPrompts: ['这本书的方法怎么落到我这周？', '帮我把这章拆成三个动作', '给我的创业项目做一次对表'],
+    tune: ['写清你的项目阶段', '挂对应类目的 book2startup 技能包', '设一个每周对表日程'],
+  },
+}
+
+// 专家团：多专家 + 协作流程（WorkBuddy expertType: team）
+const teamMeta = {
+  'investment-decision': { lead: 'investment-lead', stage: ['定性：护城河/能力圈', '定价：安全边际', '防偏：心理误判清单', '出结论：做/不做/再等等'] },
+  'strategic-thinking': { lead: 'strategy-lead', stage: ['调查研究', '矛盾分析', '定主要矛盾', '定战略与战术', '复盘校偏'] },
+  'system-diagnosis': { lead: 'diagnosis-lead', stage: ['列症状', '找内因', '挖隐含假设', '定干预点', '定验证指标'] },
+  'decision-quality': { lead: 'decision-lead', stage: ['框定问题', '列选项', '反向思考', '心理误判过筛', '定'] },
+  'entrepreneurship': { lead: 'startup-lead', stage: ['本分校验', '第一性原理拆成本', '矛盾分析找突破口', '最小动作', '复盘'] },
+  'life-wisdom': { lead: 'wisdom-lead', stage: ['定阶段', '四时节律', '放下包袱', '定一个最小改变', '周复盘'] },
+}
+
+export { skillSources, fusionPacks, expertMeta, teamMeta }
 export default skillSources

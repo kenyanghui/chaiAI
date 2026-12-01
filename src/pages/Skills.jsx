@@ -52,8 +52,11 @@ export default function Skills() {
             便签拆书 · 拆技能工坊
           </div>
           <h1 className="text-3xl md:text-5xl font-black text-[#1d1d1f] mb-3">Skill 拆技能工坊</h1>
-          <p className="text-[#6e6e73] max-w-2xl mx-auto mb-6">
-            从拆书实录中萃取可执行的技能框架，共 <span className="text-neon-purple font-bold">{totalItems}</span> 个教练技能
+          <p className="text-[#6e6e73] max-w-2xl mx-auto mb-3">
+            一页拆页 = 一个 AI 会干的活。每个 SKILL.md 保留 RIA 原文骨架（R 原文 · I 步骤 · A1 案例 · A2 触发场景），共 <span className="text-neon-purple font-bold">{totalItems}</span> 个可直接安装的技能
+          </p>
+          <p className="text-xs text-[#86868b] max-w-2xl mx-auto mb-6">
+            装法：WorkBuddy → 技能 → 添加技能 → 上传技能，选下面的 .zip；或对话里说「帮我安装：https://chai.aibay.asia/skills/chaipage/&lt;slug&gt;/SKILL.md」
           </p>
 
           {/* Pipeline Links */}
@@ -184,7 +187,7 @@ export default function Skills() {
               <div className="text-4xl mb-4 opacity-30">🔍</div>
               <p className="text-[#86868b]">没有找到匹配的技能，试试其他关键词</p>
               <button
-                onClick={() => { setSearch(''); setTfFilter('all') }}
+                onClick={() => setSearch('')}
                 className="mt-4 px-4 py-2 rounded-lg glass text-sm text-[#6e6e73] hover:text-[#1d1d1f] transition-all"
               >
                 清除筛选
@@ -220,20 +223,33 @@ export default function Skills() {
 
                   <div className="grid gap-4">
                     {skill.items.map((item, j) => (
-                      <div key={j} className="p-4 rounded-xl bg-dark-card-hover/50 border border-dark-border">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h3 className="text-base font-bold text-[#1d1d1f]">{item.name}</h3>
+                      <div key={item.slug || j} id={item.slug} className="p-4 rounded-xl bg-dark-card-hover/50 border border-dark-border">
+                        <div className="flex items-start justify-between gap-3 mb-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <h3 className="text-base font-bold text-[#1d1d1f]">{item.name}</h3>
+                            {item.level && (
+                              <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-neon-purple/10 text-neon-purple">{item.level}</span>
+                            )}
+                          </div>
+                          {item.slug && (
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <a href={`/skills/chaipage/${item.slug}/SKILL.md`} target="_blank" rel="noopener noreferrer"
+                                className="text-[11px] px-2 py-1 rounded-lg glass text-[#6e6e73] hover:text-[#1d1d1f] transition-all">SKILL.md</a>
+                              <a href={`/skills/chaipage/${item.slug}.zip`} download
+                                className="text-[11px] px-2 py-1 rounded-lg bg-neon-purple/10 text-neon-purple hover:bg-neon-purple/20 transition-all">下载 .zip</a>
+                            </div>
+                          )}
                         </div>
 
                         {item.steps && item.steps.length > 0 && (
-                          <div className="flex flex-wrap gap-2 mb-2">
-                            {item.steps.map((step, k) => (
-                              <span key={k} className="flex items-center gap-1 text-xs text-[#6e6e73]">
-                                <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 shrink-0" />
-                                {step}
-                              </span>
+                          <ol className="mb-2 space-y-1">
+                            {item.steps.slice(0, 5).map((step, k) => (
+                              <li key={k} className="flex items-start gap-2 text-xs text-[#6e6e73]">
+                                <span className="mt-0.5 w-4 h-4 shrink-0 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[10px] flex items-center justify-center">{k + 1}</span>
+                                <span className="line-clamp-2">{step}</span>
+                              </li>
                             ))}
-                          </div>
+                          </ol>
                         )}
 
                         {item.quote && (

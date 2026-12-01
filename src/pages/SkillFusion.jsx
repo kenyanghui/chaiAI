@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { skillSources, fusionPacks } from '../data/skillFusion'
+import { skillSources, fusionPacks, expertMeta, teamMeta } from '../data/skillFusion'
 
 const BASE = import.meta.env.BASE_URL || '/'
+
+const copyText = (t) => { navigator.clipboard?.writeText(t) }
 
 const catColors = {
   '东方智慧': 'border-emerald-500/30 from-emerald-500/10 to-transparent',
@@ -69,7 +71,7 @@ export default function SkillFusion() {
             <span className="gradient-text">拆专家工坊</span>
           </h1>
           <p className="text-[#6e6e73] text-lg max-w-2xl mx-auto">
-            把思想家蒸馏成可召唤的 AI 专家：<span className="text-neon-purple font-bold">8</span> 套思想体系、<span className="text-neon-purple font-bold">{total}</span> 个技能、<span className="text-neon-purple font-bold">6</span> 个专家团 — 全部本站直接下载
+            把思想家蒸馏成可召唤的 AI 专家：<span className="text-neon-purple font-bold">8</span> 套思想体系、<span className="text-neon-purple font-bold">{total}</span> 个技能、<span className="text-neon-purple font-bold">6</span> 个专家团 — 技能是能力，专家是能力+经验，专家团是多专家+协作流程；全部本站直接下载
           </p>
           <p className="text-[#86868b] text-sm max-w-3xl mx-auto mt-4 leading-relaxed">
             以《毛泽东选集》为示范：把原著蒸馏成矛盾分析、调查研究等技能与工作流，结合毛选拆书精华，
@@ -334,6 +336,33 @@ export default function SkillFusion() {
                   <div className="px-5 pb-5">
                     <p className="text-sm text-[#86868b] mb-4">{src.description}</p>
 
+                    {expertMeta[src.id] && (() => { const ex = expertMeta[src.id]; return (
+                    <div className="grid md:grid-cols-2 gap-3 mb-4">
+                      <div className="p-4 rounded-xl bg-neon-purple/5 border border-neon-purple/20">
+                        <div className="text-xs text-neon-purple font-semibold mb-2">召唤试试 · 3 句话直接用</div>
+                        <div className="space-y-1.5">
+                          {ex.quickPrompts.map((q, i) => (
+                            <button key={i} onClick={() => copyText(q)}
+                              className="w-full text-left text-xs text-[#424245] hover:text-[#1d1d1f] px-2 py-1.5 rounded-lg bg-white/[.04] hover:bg-white/[.08] transition-all truncate">
+                              「{q}」
+                            </button>
+                          ))}
+                        </div>
+                        <p className="text-[10px] text-[#86868b] mt-2">专家 = 技能 + 经验。装进 WorkBuddy 后，这 3 句是它的开场白（quickPrompts[0] 为默认）。</p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-dark-card-hover/50 border border-dark-border">
+                        <div className="text-xs font-semibold text-[#86868b] mb-2">调教 · 3 步变成你的</div>
+                        <ul className="space-y-1.5">
+                          {ex.tune.map((t, i) => (
+                            <li key={i} className="flex gap-2 text-xs text-[#424245]">
+                              <span className="text-neon-purple font-bold">{i + 1}.</span>{t}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    ) })()}
+
                     {/* 下载全部 */}
                     {src.id !== 'book2startup' && (
                       <button onClick={() => dlTar(src.id)}
@@ -343,6 +372,12 @@ export default function SkillFusion() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         下载全部 ({src.id}.tar.gz)
+                      </button>
+                    )}
+                    {expertMeta[src.id] && (
+                      <button onClick={() => dl(`${BASE}skills/experts/${expertMeta[src.id].name}.zip`, `${expertMeta[src.id].name}.zip`)}
+                        className="mb-4 ml-2 px-4 py-1.5 rounded-lg bg-neon-purple/20 text-neon-purple text-xs font-medium hover:bg-neon-purple/30 transition-all inline-flex items-center gap-1.5">
+                        WorkBuddy 专家包 (.zip)
                       </button>
                     )}
 
@@ -417,6 +452,18 @@ export default function SkillFusion() {
                         )
                       })}
                     </div>
+                    {teamMeta[p.id] && (
+                      <div className="mb-4 p-3 rounded-lg bg-white/[.03]">
+                        <div className="text-[11px] font-semibold text-[#86868b] mb-1.5">专家团协作流程 · 5 步</div>
+                        <div className="flex flex-wrap gap-1">
+                          {teamMeta[p.id].stage.map((st, i) => (
+                            <span key={i} className="text-[11px] text-[#424245] px-2 py-0.5 rounded bg-black/[.04]">
+                              {i + 1}. {st}{i < teamMeta[p.id].stage.length - 1 && ' →'}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     <button onClick={() => dlFusion(p.name, p.id)}
                       className="w-full py-2 rounded-lg bg-neon-purple/20 text-neon-purple text-sm font-medium hover:bg-neon-purple/30 transition-colors"
                     >
