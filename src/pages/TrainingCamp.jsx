@@ -89,7 +89,7 @@ const modules = [
       },
       {
         tool: '网站服务流程工作台',
-        title: '拆认证 · AI拆书家认证，三级拆书家走出去',
+        title: '拆成长 · AI拆书家认证，三级拆书家走出去',
         desc: '以服务流程为例，把咨询、报名、资料、交付和回访串成一张清楚的工作台，而不是散落在聊天记录里。',
         points: ['梳理用户从了解到交付的完整路径', '把每一步的责任、输入与输出说清楚', '能自动化的交给 AI，需要判断的留给人'],
       },
@@ -279,7 +279,7 @@ export default function TrainingCamp() {
   return (
     <div className="min-h-screen bg-white text-[#1d1d1f]">
       <nav className="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
-        <Link to="/workshops" className="text-[13px] text-[#6e6e73] hover:text-[#0071e3]">← 返回拆工坊</Link>
+        <Link to="/workshops" className="text-[13px] text-[#6e6e73] hover:text-[#0071e3]">← 返回拆软件</Link>
         <a href="#signup" className="text-[13px] font-semibold text-[#0071e3]">扫码报名 →</a>
       </nav>
 
@@ -485,7 +485,7 @@ export default function TrainingCamp() {
       <footer className="bg-[#1d1d1f] border-t border-white/10 px-4 py-7">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-[12px] text-white/45">
           <span>小蛮腰 · 拆AI训练营 · 拆为己用</span>
-          <Link to="/workshops" className="text-[#64d2ff] hover:underline">返回拆工坊，查看全部工作坊 →</Link>
+          <Link to="/workshops" className="text-[#64d2ff] hover:underline">返回拆软件，查看全部工作坊 →</Link>
         </div>
       </footer>
     </div>
