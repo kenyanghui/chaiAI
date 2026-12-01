@@ -5,7 +5,7 @@ import levels, { mentorship } from '../data/learningPath'
 import { tfScoringRule, tfStageGroups, tfStageNotes } from '../data/tfStages'
 import { mentorCamp, mentorTools } from '../data/mentorTools'
 
-const officialSkillCount = levels.slice(0, 3).reduce((n, level) => n + level.skills.length, 0)
+const officialSkillCount = levels.reduce((n, level) => n + level.skills.length, 0)
 const totalStages = tfStageGroups.reduce((n, group) => n + group.stages.length, 0)
 const totalScoringItems = tfStageGroups.reduce(
   (n, group) => n + group.stages.reduce((sum, stage) => sum + stage.keySkills.length, 0),
@@ -20,7 +20,6 @@ const levelIcons = [
   <svg key="tf1" className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" /><path d="M8 7h6" /><path d="M8 11h8" /><path d="M8 15h5" /></svg>,
   <svg key="tf2" className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 6v12" /><path d="M17.196 9a6 6 0 100 6" /><circle cx="12" cy="12" r="10" /></svg>,
   <svg key="tf3" className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>,
-  <svg key="ai" className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2a4 4 0 014 4c0 2-2 4-4 6-2-2-4-4-4-6a4 4 0 014-4z" /><path d="M12 16c-3 0-6 2-6 4h12c0-2-3-4-6-4z" /></svg>,
 ]
 
 const fadeUp = {
@@ -185,7 +184,7 @@ function LearnerView() {
       </section>
 
       <div className="space-y-12">
-        {levels.slice(0, 3).map((level, index) => {
+        {levels.map((level, index) => {
           const group = tfStageGroups[index]
           if (!group) return null
           return (
@@ -556,54 +555,21 @@ function PersonalMentorship() {
   )
 }
 
-function AIAdvancement() {
-  const ai = levels[3]
+function BeyondThreeLevels() {
   return (
-    <motion.section {...fadeUp} className="mt-12 rounded-3xl border border-neon-purple/30 bg-gradient-to-br from-neon-purple/10 via-white/50 to-neon-blue/10 p-6 md:p-10">
-      <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-neon-purple to-neon-blue text-white shadow-lg shadow-purple-500/20">{levelIcons[3]}</div>
-        <div>
-          <div className="text-xs font-bold tracking-widest text-neon-purple">拆书帮 × AI 实验室</div>
-          <h2 className="mt-1 text-2xl font-black text-[#1d1d1f] md:text-3xl">{ai.title}</h2>
-          <p className="mt-1 text-sm font-medium text-[#6e6e73]">{ai.subtitle}</p>
+    <motion.section {...fadeUp} className="mt-12 rounded-3xl border border-dashed border-neon-purple/30 bg-white/60 p-6 md:p-8">
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl">
+          <div className="text-xs font-bold tracking-widest text-[#86868b]">三级之外</div>
+          <h2 className="mt-1 text-xl font-black text-[#1d1d1f] md:text-2xl">走完三级，然后呢？</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#6e6e73]">
+            拆书帮官方认证到 TF3-3 为止，没有第四级。走完三级之后，有一群拆书家在用自己的 RIA 便签法拆 AI——装好 AI、对准场景、定制出自己的技能与 Agent。这是社区的共同实践，不是过级标准；想看看大家在拆什么，去共拆 AI。
+          </p>
         </div>
-      </div>
-
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div>
-          <p className="text-sm leading-relaxed text-[#424245] md:text-base">{ai.desc}</p>
-          <h3 className="mt-8 text-base font-black text-[#1d1d1f]">这一级能带走什么</h3>
-          <TextList items={ai.value} className="mt-4" />
-          {ai.certification && (
-            <div className="mt-8 rounded-2xl border border-neon-purple/20 bg-white/60 p-5">
-              <div className="text-xs font-bold tracking-widest text-neon-purple">{ai.certification.badge}</div>
-              <p className="mt-2 text-sm leading-relaxed text-[#6e6e73]">{ai.certification.org}</p>
-            </div>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-neon-purple/20 bg-gradient-to-br from-neon-purple/10 to-neon-blue/5 p-6">
-          <div className="text-xs font-bold tracking-widest text-neon-purple">R · I · A 三步拆 AI</div>
-          <div className="mt-4 space-y-3">
-            {ai.pipeline.map((step, index) => (
-              <div key={step.name} className="flex gap-3 rounded-xl border border-neon-purple/15 bg-white/60 p-4">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-neon-purple/15 text-xs font-bold text-neon-purple">{index + 1}</div>
-                <div>
-                  <div className="text-xs font-bold text-neon-purple">{step.name}</div>
-                  <div className="mt-1 text-sm font-medium text-[#424245]">{step.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 border-t border-neon-purple/15 pt-5">
-            <h4 className="text-sm font-black text-[#1d1d1f]">五个产出例子</h4>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {ai.outputs.map((o) => (
-                <span key={o.name} title={o.desc} className="rounded-full border border-cyan-500/30 bg-white px-3 py-1.5 text-xs font-medium text-[#1d1d1f]">{o.name}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+        <Link to="/coai" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-neon-purple to-neon-blue px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-500/20 transition-all hover:scale-[1.02]">
+          去共拆 AI 看看
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </Link>
       </div>
     </motion.section>
   )
@@ -631,9 +597,9 @@ export default function LearningPath() {
               新人看见自己怎样一关关成长，师父学会怎样陪伴、搭架子与赋能。
             </p>
             <div className="mx-auto mt-7 flex max-w-2xl items-center justify-center gap-3 rounded-full border border-black/[.06] bg-white/60 px-6 py-3 text-xs font-medium text-[#86868b] md:text-sm">
-              <span className="font-bold text-[#1d1d1f]">官方升级认证</span>
+              <span className="font-bold text-[#1d1d1f]">拆书帮官方认证</span>
               <span>·</span>
-              <span className="font-bold text-neon-purple">AI 实验室专属认证</span>
+              <span className="font-bold text-neon-purple">三级九关 TF1-1 ~ TF3-3</span>
               <span>·</span>
               <span className="font-bold text-amber-600">专属师承</span>
             </div>
@@ -683,7 +649,7 @@ export default function LearningPath() {
         </AnimatePresence>
 
         <PersonalMentorship />
-        <AIAdvancement />
+        <BeyondThreeLevels />
       </section>
     </div>
   )

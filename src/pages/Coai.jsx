@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { aiExploration } from '../data/learningPath'
 
 // ===== 六条合作线（与 Chaibuddy.jsx 的 MODES 同族，本页是展开版详细介绍）=====
 const PROJECTS = [
@@ -12,7 +14,7 @@ const PROJECTS = [
     cta: '看六场课件',
     accent: 'text-amber-500 border-amber-500/30 bg-amber-500/10',
     bar: 'from-amber-500/20 to-yellow-500/10',
-    what: '「共拆AI」系列已经跑出六场完整工作坊：从 RIA 便签法×AI、AI 拆书家养成，到知识地图、信息图蒸馏。每一场的课件、带场流程与互动设计全部开放，不设门槛。',
+    what: '「共拆AI」系列已经跑出六场完整工作坊：从 RIA 便签法×AI、用 RIA 拆 AI，到知识地图、信息图蒸馏。每一场的课件、带场流程与互动设计全部开放，不设门槛。',
     who: ['培训讲师', 'HR人力', '教练', '管理者', '演讲表达'],
     how: '看完六场课件，挑一场你最有感觉的，跟站长约联合主讲——你带场景与学员，我们带方法与 AI 工具链。',
   },
@@ -98,6 +100,7 @@ const fadeUp = {
 }
 
 export default function Coai() {
+  const draft = aiExploration.certificationDraft
   return (
     <div className="pt-24 pb-20">
       {/* ===== Hero ===== */}
@@ -165,6 +168,134 @@ export default function Coai() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ===== RIA 拆 AI：社区共同实践（不是认证等级）===== */}
+      <section className="max-w-6xl mx-auto px-4 mt-14">
+        <motion.div {...fadeUp} className="glass rounded-2xl border border-violet-500/25 p-6 md:p-8 relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-56 h-56 bg-violet-500/10 rounded-full blur-[70px]" />
+          <div className="relative z-10">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold border bg-violet-500/10 text-violet-600 border-violet-500/25">{aiExploration.badge}</span>
+                <h2 className="text-xl md:text-2xl font-black text-[#1d1d1f] mt-3">{aiExploration.title}</h2>
+                <p className="text-sm font-bold text-violet-600 mt-0.5">{aiExploration.subtitle}</p>
+              </div>
+              <Link to="/learning-path" className="shrink-0 inline-block px-4 py-2 rounded-xl text-xs font-bold border text-violet-500 border-violet-500/30 bg-violet-500/10 transition-transform hover:-translate-y-0.5">
+                回看官方三级九拆 →
+              </Link>
+            </div>
+
+            <div className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/[.06] p-4">
+              <p className="text-[13px] text-[#48484a] leading-relaxed">
+                <b className="text-amber-700">先说清楚：</b>{aiExploration.note}
+              </p>
+            </div>
+
+            <div className="mt-6 grid lg:grid-cols-2 gap-6">
+              <div>
+                <p className="text-sm text-[#424245] leading-relaxed">{aiExploration.desc}</p>
+                <h3 className="text-sm font-black text-[#1d1d1f] mt-6">一起拆，能拆出什么</h3>
+                <ul className="mt-3 space-y-2">
+                  {aiExploration.value.map(v => (
+                    <li key={v} className="flex items-start gap-2 text-sm text-[#48484a]">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-violet-500 shrink-0" />
+                      {v}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-violet-500/20 bg-white/60 p-5">
+                <div className="text-xs font-bold tracking-widest text-violet-600">R · I · A 三步</div>
+                <div className="mt-4 space-y-3">
+                  {aiExploration.pipeline.map((step, index) => (
+                    <div key={step.name} className="flex gap-3 rounded-xl border border-violet-500/15 bg-white/70 p-4">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-xs font-bold text-violet-600">{index + 1}</div>
+                      <div>
+                        <div className="text-xs font-bold text-violet-600">{step.name}</div>
+                        <div className="mt-1 text-sm text-[#424245]">{step.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 border-t border-violet-500/15 pt-4">
+                  <h4 className="text-sm font-black text-[#1d1d1f]">已经跑出来的五个产出例子</h4>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {aiExploration.outputs.map(o => (
+                      <span key={o.name} title={o.desc} className="rounded-full border border-cyan-500/30 bg-white px-3 py-1.5 text-xs font-medium text-[#1d1d1f]">{o.name}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ===== 认证设想：未发布，折叠 ===== */}
+      <section className="max-w-6xl mx-auto px-4 mt-8">
+        <motion.div {...fadeUp} className="glass rounded-2xl border border-dashed border-[#86868b]/40 p-6 md:p-8">
+          <details className="group">
+            <summary className="cursor-pointer list-none flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold border bg-[#86868b]/10 text-[#6e6e73] border-[#86868b]/30">{draft.status}</span>
+                <h2 className="text-lg md:text-xl font-black text-[#1d1d1f] mt-2">{draft.title}</h2>
+                <p className="text-sm text-[#6e6e73] mt-0.5">{draft.badge}</p>
+              </div>
+              <span className="text-xs font-bold text-[#6e6e73] group-open:hidden shrink-0">展开看看设想内容 ↓</span>
+              <span className="hidden group-open:inline text-xs font-bold text-[#6e6e73] shrink-0">收起 ↑</span>
+            </summary>
+
+            <div className="mt-5">
+              <div className="rounded-xl border border-amber-500/25 bg-amber-500/[.06] p-4">
+                <p className="text-[13px] text-[#48484a] leading-relaxed">{draft.disclaimer}</p>
+              </div>
+
+              <div className="mt-6 grid md:grid-cols-2 gap-6">
+                <div>
+                  <p className="text-sm text-[#424245] leading-relaxed">{draft.intro}</p>
+                  <h3 className="text-sm font-black text-[#1d1d1f] mt-6">设想的认证维度</h3>
+                  <div className="mt-3 space-y-2">
+                    {draft.dimensions.map(d => (
+                      <div key={d.name} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="text-sm font-bold text-[#1d1d1f]">{d.name}</span>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#86868b]/10 text-[#6e6e73]">{d.ref}</span>
+                        </div>
+                        <p className="text-[11px] text-[#6e6e73] font-bold mt-1">{d.weight}</p>
+                        <p className="text-xs text-[#6e6e73] leading-relaxed mt-1">{d.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-[#1d1d1f]">设想的流程</h3>
+                  <div className="mt-3 space-y-2.5">
+                    {draft.steps.map((s, i) => (
+                      <div key={s.name} className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                        <span className="text-lg shrink-0">{s.icon}</span>
+                        <div>
+                          <div className="text-xs font-bold text-[#1d1d1f]">{i + 1}. {s.name}</div>
+                          <p className="text-xs text-[#6e6e73] leading-relaxed mt-0.5">{s.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-xs text-[#6e6e73] leading-relaxed">{draft.ceremony.desc}</p>
+                </div>
+              </div>
+
+              <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
+                <h3 className="text-sm font-black text-[#1d1d1f]">设想中认证能带来什么</h3>
+                <ul className="mt-2 space-y-1.5">
+                  {draft.value.map(v => (
+                    <li key={v} className="flex items-start gap-2 text-xs text-[#48484a]"><span className="mt-1.5 h-1 w-1 rounded-full bg-[#86868b] shrink-0" />{v}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </motion.div>
       </section>
 
       {/* ===== 底部 CTA ===== */}
