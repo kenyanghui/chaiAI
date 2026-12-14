@@ -34,14 +34,12 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#0071e3,#00c7be);-webki
 .principles span{font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .principles b{color:var(--ink)}
 
-/* 设置区 */
-.setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:70px}
 .setup h2{font-size:17px;margin:0 0 14px;font-weight:800}
 .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:6px}
-.field input[type=text],.field select,.field textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.field input[type=text],.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
+.field input:focus,.field select:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
 .drop{margin-top:14px;border:1.5px dashed #c7c7cc;border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--ink2);font-size:14px;background:var(--bg2);transition:.15s}
 .drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
 .drop b{color:var(--ink)}
@@ -58,62 +56,104 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#0071e3,#00c7be);-webki
 .status{font-size:13px;color:var(--ink2);margin-top:10px;min-height:18px}
 .status.err{color:var(--warn)}
 
-/* 步骤条 */
-.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 14px}
-@media(max-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step-tab{font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s}
-.step-tab:hover{border-color:rgba(0,113,227,.4)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 6px}
+.step-tab{font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s;user-select:none}
+.step-tab:hover,.step-tab:focus-visible{border-color:rgba(0,113,227,.4);outline:none}
 .step-tab .n{display:block;font-size:10px;color:var(--mute);margin-bottom:2px}
 .step-tab.run{border-color:var(--blue);color:var(--blue)}
 .step-tab.done{border-color:rgba(23,132,91,.4);color:var(--green);background:var(--green-soft)}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.7}
+.tabs-note{text-align:center}
 
-/* 步骤卡 */
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);scroll-margin-top:70px}
 .step h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:18px;font-weight:800}
-.step h3 .num{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.step h3 .num{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px}
 .step .desc{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+.sub-h{font-size:14.5px;font-weight:800;margin:0 0 8px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:820px){.row{grid-template-columns:1fr}}
 .q{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .q label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
 .q textarea{width:100%;font:inherit;font-size:14px;border:0;background:transparent;outline:none;resize:vertical;min-height:64px}
-.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.q input{width:100%;font:inherit;font-size:14px;border:0;background:transparent;outline:none}
 .locked{background:var(--gold-soft);border:1px solid #f0dcaa;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
-.locked b{display:block;margin-bottom:4px}
-.locked .q{white-space:pre-wrap;max-height:220px;overflow:auto;font-size:13px;line-height:1.7;margin-top:6px}
+.locked>b{display:block;margin-bottom:6px}
+.locked .q{white-space:pre-wrap;max-height:220px;overflow:auto;font-size:13px;line-height:1.7;margin-top:6px;background:rgba(255,255,255,.6)}
+.locked .acts{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .cands{display:grid;gap:10px}
+.cands.locked{opacity:.55}
 .cand{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.15s;background:var(--card)}
 .cand:hover{border-color:rgba(0,113,227,.5);background:var(--blue-soft)}
-.cand.sel{border-color:var(--blue);background:var(--blue-soft)}
+.cand.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
 .cand b{display:block;margin-bottom:4px}
+.cand .pg{color:var(--mute);font-weight:600;font-size:12px}
 .cand .why{font-size:12.5px;color:var(--ink2);margin-bottom:6px}
 .cand .q{white-space:pre-wrap;font-size:12.5px;line-height:1.65;max-height:160px;overflow:auto}
 .out{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.75}
 .out:empty{display:none}
 .out h1,.out h2,.out h3{margin:12px 0 6px;font-size:15.5px}
-.out h3 .num{display:none}
 .out p{margin:0 0 8px}
 .out ul,.out ol{padding-left:22px;margin:0 0 8px}
+.out blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--ink2)}
+.out hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .out table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
 .out th,.out td{border:1px solid var(--line);padding:6px 8px;text-align:left}
 .out th{background:#f4f7fc}
 .out strong{color:var(--ink)}
 .warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;color:#7a2e18}
-.note{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.7}
-/* PPT 预览 */
-.pptwrap{display:grid;gap:12px;margin-top:14px}
-.slide{background:#fff;border:1px solid var(--line);border-radius:10px;aspect-ratio:16/9;padding:18px 22px;overflow:hidden;display:flex;flex-direction:column}
+
+.pptbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.pptbar .pgn{font-size:13px;font-weight:700;color:var(--ink2);min-width:52px;text-align:center}
+.dots{display:inline-flex;flex-wrap:wrap;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d2d2d7;cursor:pointer;display:inline-block}
+.dot.on{background:var(--blue)}
+.pptstage{margin-top:10px}
+.slide{--tfs:15px;--lfs:11.5px;--cfs:12.5px;background:#fff;border:1px solid var(--line);border-radius:10px;aspect-ratio:16/9;padding:18px 22px;overflow:hidden;display:flex;flex-direction:column}
 .slide.dark{background:linear-gradient(135deg,#8E1B22,#C00000);color:#fff}
-.slide .t{font-size:15px;font-weight:800;margin-bottom:8px}
-.slide .l{font-size:11.5px;line-height:1.6;color:var(--ink2)}
+.slide .t{font-size:var(--tfs);font-weight:800;margin-bottom:8px}
+.slide.dark .t{color:#F5D98B}
+.slide .l{font-size:var(--lfs);line-height:1.6;color:var(--ink2)}
 .slide.dark .l{color:#ffe9c7}
-.slide .l.core{font-size:12.5px;font-weight:800;color:var(--ink)}
+.slide .l.core{font-size:var(--cfs);font-weight:800;color:var(--ink)}
 .slide.dark .l.core{color:#fff}
 .slide .l strong{color:#b25000}
 .slide.dark .l strong{color:#F5D98B}
+.pptfull{position:fixed;inset:0;background:rgba(15,15,20,.92);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.pptfull.on{display:flex}
+.pptfull-in{width:min(96vw,163.5vh)}
+.pptfull-in .slide{width:100%;--tfs:2.6vh;--lfs:2vh;--cfs:2.25vh;padding:2.4vh 2.8vh}
+.pptfull-bar{margin-top:12px;display:flex;align-items:center;gap:10px}
+.pptfull-bar .pgn{color:#fff;font-weight:700;font-size:14px}
 footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-height:1.9}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:820px){.grid,.row{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* 站内选书弹层 */
+.modal-bg{position:fixed;inset:0;background:rgba(15,15,20,.45);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:5vh 14px;overflow:auto}
+.modal-bg.on{display:flex}
+.modal{background:var(--card);border-radius:18px;width:100%;max-width:760px;box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal .mh b{font-size:16px}
+.modal .mh .x{border:0;background:var(--bg2);color:var(--ink2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.modal .mb{padding:14px 20px 20px;max-height:70vh;overflow:auto}
+.modal .search{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);outline:none}
+.modal .search:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.crumb{font-size:12px;color:var(--mute);margin:10px 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{cursor:pointer;color:var(--blue)}
+.bk{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s;background:var(--card)}
+.bk:hover{border-color:rgba(0,113,227,.5);background:var(--blue-soft)}
+.bk img{width:38px;height:54px;object-fit:cover;border-radius:6px;background:var(--bg2);flex:0 0 38px}
+.bk .bi b{display:block;font-size:14px;line-height:1.35}
+.bk .bi span{font-size:12px;color:var(--ink2)}
+.bk .mn{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue);white-space:nowrap}
+.mp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;transition:.15s}
+.mp:hover{border-color:rgba(0,113,227,.5);background:var(--blue-soft)}
+.mp b{display:block;font-size:14px;margin-bottom:4px}
+.mp span{font-size:12.5px;color:var(--ink2)}
+.mstate{text-align:center;color:var(--mute);font-size:13px;padding:28px 0}
+.pick-h{font-size:13.5px;font-weight:800;margin:12px 0 4px}
+
+@media(max-width:480px){.steps{grid-template-columns:repeat(2,1fr)}.step-tab{padding:10px 4px}}
 </style>
 </head>
 <body>
@@ -138,15 +178,15 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
   <div class="setup">
     <h2>输入书名、导入原书、选拆页类型 · 一次设置，后面自动跑</h2>
     <div class="grid">
-      <div class="field"><label>① 书名</label><input type="text" id="book" placeholder="如：高效能人士的七个习惯"></div>
-      <div class="field"><label>③ 拆页类型</label>
+      <div class="field"><label for="book">① 书名</label><input type="text" id="book" placeholder="如：高效能人士的七个习惯"></div>
+      <div class="field"><label for="segtype">③ 拆页类型</label>
         <select id="segtype">
           <option value="how">How 做法型（步骤 / 做法 / 建议）</option>
           <option value="what">What 定义型（知识点 / 理念）</option>
           <option value="why">Why 原因型（前因后果）</option>
           <option value="case">案例故事型（叙述性案例）</option>
         </select></div>
-      <div class="field"><label>字数口径</label>
+      <div class="field"><label for="words">字数口径</label>
         <select id="words">
           <option value="std">标准（A1≤300字 / A2≤500字 / I约900字）</option>
           <option value="short">精简（各减约三分之一）</option>
@@ -158,12 +198,15 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
     <div class="fileinfo" id="fileInfo"></div>
     <div class="actions">
       <button class="btn main" id="btnSeg" onclick="doSeg()">▶ 自动出拆页</button>
+      <button class="btn ghost" onclick="openPicker()">📚 从拆经典选书</button>
       <button class="btn ghost" onclick="resetAll()">↻ 重新开始</button>
     </div>
+    <div class="note">两种来书方式：上传原书文件（本机解析），或点「从拆经典选书」直接用站内已有书籍的拆页原文——不必上传、不必筛候选，点一段原文即锁定。</div>
     <div class="status" id="bootState">AI 引擎：chai 自建拆书管线（GLM）· 每小时 40 次调用额度</div>
   </div>
 
   <div class="steps" id="tabs"></div>
+  <div class="note tabs-note">💡 点击上面任一步可直达该步骤，单独执行某一步（不必从头跑）。想从头到尾顺序做，照常从上往下点即可。</div>
 
   <!-- 1 拆页 -->
   <div class="step" id="s1">
@@ -172,8 +215,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
     <div id="r1"></div>
     <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">只想单独做某一步？跳过选段，手动设定当前片段</summary>
       <div class="row" style="margin-top:10px">
-        <div class="q"><label>片段标题 / 位置</label><input type="text" id="manualTitle" placeholder="如：积极主动 · 第3页" style="width:100%;font:inherit;font-size:14px;border:0;background:transparent;outline:none"></div>
-        <div class="q"><label>逐字原文（从原书复制，连续、≤2页）</label><textarea id="manualQuote" placeholder="粘贴原文…"></textarea></div>
+        <div class="q"><label for="manualTitle">片段标题 / 位置</label><input type="text" id="manualTitle" placeholder="如：积极主动 · 第3页"></div>
+        <div class="q"><label for="manualQuote">逐字原文（从原书复制，连续、≤2页）</label><textarea id="manualQuote" placeholder="粘贴原文…"></textarea></div>
       </div>
       <button class="btn ghost sm" style="margin-top:10px" onclick="setManualSeg()">设为当前片段</button>
     </details>
@@ -184,9 +227,9 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
     <h3><span class="num">2</span>写 I 便签（讲清方法）</h3>
     <p class="desc">先回答两个问题，再生成讲解稿。先自己找出关键字词、说清你的理解，AI 再据此拆成讲解稿——你的原话是硬要求，不会被替换。</p>
     <div class="row">
-      <div class="q"><label>问题一：这个片段的关键字词是什么？（多为动词 / 动作 / 核心概念，用顿号分隔）</label><textarea id="kwInput"></textarea>
+      <div class="q"><label for="kwInput">问题一：这个片段的关键字词是什么？（多为动词 / 动作 / 核心概念，用顿号分隔）</label><textarea id="kwInput"></textarea>
         <button class="btn ghost sm" style="margin-top:6px" onclick="doKw()">让 AI 帮我找候选（可修改）</button></div>
-      <div class="q"><label>问题二：你对这个片段的理解是什么？（用自己的话说清它到底在讲什么）</label><textarea id="underInput"></textarea></div>
+      <div class="q"><label for="underInput">问题二：你对这个片段的理解是什么？（用自己的话说清它到底在讲什么）</label><textarea id="underInput"></textarea></div>
     </div>
     <div class="actions"><button class="btn main" onclick="doI()">生成 I 便签</button></div>
     <div class="status" id="iStat"></div>
@@ -197,7 +240,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
   <div class="step" id="s3">
     <h3><span class="num">3</span>写 A1 便签（联系过去）</h3>
     <p class="desc">必须是你真实经历过的事，不能编。拆书铁律：只用真事。</p>
-    <div class="q"><label>你的真实旧事（时间 / 起因 / 经过 / 结果）</label><textarea id="a1Input" placeholder="写一件你亲历的事，越具体越好…"></textarea></div>
+    <div class="q"><label for="a1Input">你的真实旧事（时间 / 起因 / 经过 / 结果）</label><textarea id="a1Input" placeholder="写一件你亲历的事，越具体越好…"></textarea></div>
     <div class="actions"><button class="btn main" onclick="doA1()">生成 A1 便签</button></div>
     <div class="status" id="a1Stat"></div>
     <div class="out" id="r3"></div>
@@ -207,7 +250,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
   <div class="step" id="s4">
     <h3><span class="num">4</span>写 A2 便签（规划未来）</h3>
     <p class="desc">真实场景 + 方法套用 + SMART。你打算什么时候、什么场合用这个方法？想做什么？</p>
-    <div class="q"><label>你的真实未来场景（何时 / 何地 / 做什么）</label><textarea id="a2Input" placeholder="写一个具体的场景…"></textarea></div>
+    <div class="q"><label for="a2Input">你的真实未来场景（何时 / 何地 / 做什么）</label><textarea id="a2Input" placeholder="写一个具体的场景…"></textarea></div>
     <div class="actions"><button class="btn main" onclick="doA2()">生成 A2 便签</button></div>
     <div class="status" id="a2Stat"></div>
     <div class="out" id="r4"></div>
@@ -216,8 +259,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
   <!-- 5 互动 -->
   <div class="step" id="s5">
     <h3><span class="num">5</span>加入互动</h3>
-    <p class="desc">先说想要什么样的互动（≤2 分钟），再生成具体内容。没想法？让 AI 给 3 个选项。</p>
-    <div class="q"><label>你想要的互动（≤2 分钟；可描述形式、目的、想让学员做什么。留空则让 AI 给 3 个选项）</label><textarea id="wishInput"></textarea></div>
+    <p class="desc">先说想要什么样的互动（≤2 分钟），再生成具体内容。没想法？让 AI 给 3 个选项，点一个即填入。</p>
+    <div class="q"><label for="wishInput">你想要的互动（≤2 分钟；可描述形式、目的、想让学员做什么。留空则让 AI 给 3 个选项）</label><textarea id="wishInput"></textarea></div>
     <div class="actions">
       <button class="btn ghost" onclick="doInterHint()">没想法？让 AI 给 3 个选项</button>
       <button class="btn main" onclick="doInter()">生成互动具体内容</button>
@@ -233,8 +276,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
     <div class="actions"><button class="btn main" onclick="doShare()">生成分享稿</button></div>
     <div class="status" id="shareStat"></div>
     <div class="out" id="r6"></div>
-    <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">已经有写好的分享稿？粘贴全文，直接生成 9 页 PPT 大纲</summary>
-      <div class="q" style="margin-top:10px"><textarea id="shareInput" placeholder="粘贴分享稿全文…" style="min-height:120px"></textarea></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">已经有写好的分享稿？粘贴全文，直接生成 9 页 PPT 大纲（原文页会从稿子里逐字提取）</summary>
+      <div class="q" style="margin-top:10px"><label for="shareInput">分享稿全文</label><textarea id="shareInput" placeholder="粘贴分享稿全文…" style="min-height:120px"></textarea></div>
       <button class="btn ghost sm" style="margin-top:10px" onclick="doImportShare()">从这份分享稿生成 PPT 大纲</button>
       <div class="status" id="importStat"></div>
     </details>
@@ -245,17 +288,46 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
     <h3><span class="num">7</span>做成 PPT</h3>
     <p class="desc">浏览器本地生成 .pptx，无需对话。</p>
     <details><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">手动填写 PPT 大纲（可选；不填则用步骤 6 的大纲）</summary>
-      <div class="q" style="margin-top:10px"><textarea id="pptManual" placeholder='{"slides":[{"kind":"cover","title":"书名","lines":["主题","署名"]}, …]}' style="min-height:100px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea></div>
+      <div class="q" style="margin-top:10px"><label for="pptManual">大纲 JSON（9 页 kind 顺序：cover / intro / quote / i / a1 / a2 / inter / summary / thanks；lines 行首 "## "=核心行，两侧 ** =加粗）</label><textarea id="pptManual" placeholder='{"slides":[{"kind":"cover","title":"书名","lines":["一句主题主张","署名或日期"]}, …]}' style="min-height:100px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea></div>
     </details>
     <div class="actions">
       <button class="btn gold" onclick="doPpt()">生成 PPT 文件</button>
       <button class="btn main" id="btnSave" style="display:none" onclick="pptSave()">⬇ 下载 .pptx</button>
+      <button class="btn ghost" id="btnFull" style="display:none" onclick="pptFull(true)">⛶ 全屏观看</button>
+      <button class="btn ghost" id="btnSaveB64" style="display:none" onclick="pptSaveB64()">⬇ 兼容下载</button>
     </div>
     <div class="status" id="pptStat"></div>
-    <div class="pptwrap" id="r7"></div>
+    <div id="r7"></div>
   </div>
 
-  <footer>三张便签工作台 · 小蛮腰·拆AI · 方法论支持：拆书帮（chaishubang.com）· 拆为己用<br>原书文件仅在你的浏览器内解析，不上传服务器；AI 只接收筛出的候选页与便签文本。</footer>
+  <footer>三张便签工作台 · 小蛮腰·拆AI · 方法论支持：拆书帮（chaishubang.com）· 拆为己用<br>原书文件仅在你的浏览器内解析，不上传服务器；AI 只接收筛出的候选页与便签文本；进度保存在本机浏览器，不上云。</footer>
+</div>
+
+
+<!-- 站内选书弹层 -->
+<div class="modal-bg" id="pickBg" onclick="if(event.target===this)closePicker()">
+  <div class="modal" role="dialog" aria-label="从拆经典选书">
+    <div class="mh"><b id="pickTitle">📚 从拆经典选书</b><button class="x" onclick="closePicker()" aria-label="关闭">✕</button></div>
+    <div class="mb">
+      <div id="pickStep1">
+        <input class="search" id="pickQ" placeholder="搜书名 / 作者 / 标签…（如：沟通、习惯、非暴力）" oninput="pickSearch()">
+        <div class="note" style="margin:8px 0 0">只列出已有拆页的书，按拆页数排序。</div>
+        <div id="pickBooks"></div>
+      </div>
+      <div id="pickStep2" style="display:none"></div>
+      <div id="pickStep3" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pptfull" id="pptFullBox" onclick="if(event.target===this)pptFull(false)">
+  <div class="pptfull-in" id="pptFullIn"></div>
+  <div class="pptfull-bar">
+    <button class="btn ghost" onclick="event.stopPropagation();pptGo(-1)">‹ 上一页</button>
+    <span class="pgn" id="pptFullPgn">1 / 1</span>
+    <button class="btn ghost" onclick="event.stopPropagation();pptGo(1)">下一页 ›</button>
+    <button class="btn ghost" onclick="event.stopPropagation();pptFull(false)">✕ 退出</button>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -263,71 +335,122 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-h
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <script>
 var API="https://dopenclaw.aibay.asia/cl2-ai/chaishu";
-var pages=[],chosen=null,cands=[],busy=false;
+var pages=[],chosen=null,cands=[],selIdx=-1,busy=false,parsing=false;
 var state={i:"",a1:"",a2:"",inter:"",share:"",pptOutline:null};
-var SAVE_KEY="chai_sanzhibiao_v1";
+var interOpts=[];
+var SAVE_KEY="chai_sanzhibiao_v2",saveWarned=false;
 var STEP_NAMES=["拆页","I便签","A1","A2","互动","分享稿","PPT"];
-var STEP_STAT=["bootState","iStat","a1Stat","a2Stat","interStat","shareStat","pptStat"];
-var PPT_C={RED:"C00000",DEEP:"8E1B22",GOLD:"C6A15B",INK:"2E2725",MUTE:"8B7B78",SOFT:"FFF9F7",WHITE:"FFFFFF",CREAM:"F5D98B"};
-var PPT_FONT="Microsoft YaHei",pptBlob=null,pptFileName="";
+var PPT_C={RED:"C00000",DEEP:"8E1B22",GOLD:"C6A15B",INK:"2E2725",MUTE:"8B7B78",SOFT:"FFF9F7",WHITE:"FFFFFF",CREAM:"F5D98B",LINE:"EAD6D1"};
+var PPT_FONT="Microsoft YaHei",pptBlob=null,pptFileName="",pptNorm=[],pptCur=0;
+var FIELD_LIM={book:80,quote:8000,page:12,title:80,src:32000,kw:400,under:2000,a1:4000,a2:4000,wish:1500,i:6000,inter:6000,share:14000};
 
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function stat(id,msg,err){var e=$(id);e.textContent=msg||"";e.classList.toggle("err",!!err);}
 function spin(id,msg){var e=$(id);e.innerHTML="<span class='spin'></span>"+esc(msg);}
 function mark(n,st){var t=$("tabs").children[n-1];if(!t)return;t.classList.remove("run","done");if(st)t.classList.add(st);}
 function show(id,html){$(id).innerHTML=html;}
-function md(s){ /* 极简 Markdown：标题/粗体/列表/表格/段落 */
-  var t=esc(s||"");
-  t=t.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
-  t=t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
-  t=t.replace(/^\s*\|(.+)\|\s*\n\s*\|[\s:|-]+\|\s*\n((?:\s*\|.*\|\s*\n?)+)/gm,function(m,h,b){
-    var th=h.split("|").map(function(x){return"<th>"+x.trim()+"</th>";}).join("");
-    var tr=b.trim().split("\n").map(function(r){return"<tr>"+r.split("|").map(function(x){return"<td>"+x.trim()+"</td>";}).join("")+"</tr>";}).join("");
-    return "<table><tr>"+th+"</tr>"+tr+"</table>";});
-  t=t.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>").replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");
-  t=t.replace(/^\s*\d+[.、] (.*)$/gm,"<li>$1</li>");
-  t=t.split(/\n{2,}/).map(function(p){return /^\s*<(h\d|ul|table|li)/.test(p)?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("");
-  return t;
-}
-/* ===== 存档 ===== */
-function snapshot(){return{book:$("book").value,segtype:$("segtype").value,words:$("words").value,chosen:chosen,state:state};}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));}catch(e){}}
-function restore(){try{var d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!d)return;
-  $("book").value=d.book||"";$("segtype").value=d.segtype||"how";$("words").value=d.words||"std";chosen=d.chosen||null;state=d.state||state;
-  if(state.i)show("r2",md(state.i));if(state.a1)show("r3",md(state.a1));if(state.a2)show("r4",md(state.a2));if(state.inter)show("r5",md(state.inter));if(state.share)show("r6",md(state.share.split("===PPTJSON===")[0]));
-  if(chosen)showLocked();[state.i,state.a1,state.a2,state.inter,state.share].forEach(function(v,i){if(v)mark(i+2,"done");});
-  if(state.share)stat("bootState","已恢复上次进度；换书请点「重新开始」");}catch(e){}}
-function resetAll(){if(!confirm("清空当前书名、片段与全部便签？"))return;localStorage.removeItem(SAVE_KEY);location.reload();}
+function jump(n){if(!n){window.scrollTo({top:0,behavior:"smooth"});return;}var e=$("s"+n);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});}
 
-/* ===== AI 调用 ===== */
+/* ===== Markdown：按空行分块；块内逐行归类（标题/表格/列表/段落），杜绝 ul 嵌入 p ===== */
+function md(s){
+  var t=esc(s||"").replace(/\r\n?/g,"\n");
+  t=t.replace(/^#### (.*)$/gm,"<h4>$1</h4>").replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+  t=t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+  t=t.replace(/^[ \t]*\|(.+)\|[ \t]*\n[ \t]*\|[ \t:|-]+\|[ \t]*\n((?:[ \t]*\|.*\|[ \t]*(?:\n|$))+)/gm,function(m,h,b){
+    var th=h.split("|").map(function(x){return"<th>"+x.trim()+"</th>";}).join("");
+    var tr=b.trim().split("\n").map(function(r){r=r.trim().replace(/^\|/,"").replace(/\|$/,"");
+      return"<tr>"+r.split("|").map(function(x){return"<td>"+x.trim()+"</td>";}).join("")+"</tr>";}).join("");
+    return"\n\n<table><tr>"+th+"</tr>"+tr+"</table>\n\n";});
+  return t.split(/\n{2,}/).map(function(block){
+    var lines=block.split("\n"),out=[],para=[],list=null;
+    function fp(){if(para.length){out.push("<p>"+para.join("<br>")+"</p>");para=[];}}
+    function fl(){if(list){out.push("<"+list.type+">"+list.items.map(function(x){return"<li>"+x+"</li>";}).join("")+"</"+list.type+">");list=null;}}
+    lines.forEach(function(raw){
+      var l=raw.trim(),mu=l.match(/^[-*•]\s+(.*)$/),mo=l.match(/^\d+[.、)]\s+(.*)$/);
+      if(/^<h\d>.*<\/h\d>$/.test(l)||/^<table>/.test(l)){fp();fl();out.push(l);}
+      else if(/^-{3,}$/.test(l)){fp();fl();out.push("<hr>");}
+      else if(/^&gt;\s?/.test(l)){fp();fl();out.push("<blockquote>"+l.replace(/^&gt;\s?/,"")+"</blockquote>");}
+      else if(mu){fp();if(list&&list.type!=="ul")fl();if(!list)list={type:"ul",items:[]};list.items.push(mu[1]);}
+      else if(mo){fp();if(list&&list.type!=="ol")fl();if(!list)list={type:"ol",items:[]};list.items.push(mo[1]);}
+      else{fl();if(l)para.push(l);}
+    });
+    fl();fp();
+    return out.join("");
+  }).join("");
+}
+
+/* ===== 存档（含原书与输入控件；配额溢出先弃原书再试，仍失败提示一次） ===== */
+function inputs(){return{kw:$("kwInput").value,under:$("underInput").value,a1:$("a1Input").value,a2:$("a2Input").value,wish:$("wishInput").value,shareInput:$("shareInput").value,pptManual:$("pptManual").value,manualTitle:$("manualTitle").value,manualQuote:$("manualQuote").value};}
+function snapshot(withPages){return{v:2,book:$("book").value,segtype:$("segtype").value,words:$("words").value,chosen:chosen,cands:cands,selIdx:selIdx,state:state,inputs:inputs(),pages:withPages?pages:[]};}
+function save(){
+  if(saveWarned)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot(true)));return;}catch(e){}
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot(false)));
+    if(pages.length&&!saveWarned){saveWarned=true;stat("bootState","原书太大，无法在本机保存；便签与片段已保存，刷新后需重新导入原书");}return;}catch(e){}
+  saveWarned=true;stat("bootState","本地保存失败（浏览器存储不可用/已满）；请及时复制便签内容备份",1);
+}
+var saveTimer=0;
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,600);}
+function restore(){
+  var d;try{d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");}catch(e){return;}
+  if(!d)return;
+  $("book").value=d.book||"";$("segtype").value=d.segtype||"how";$("words").value=d.words||"std";
+  chosen=d.chosen||null;cands=d.cands||[];selIdx=d.selIdx==-null?-1:d.selIdx;state=d.state||state;
+  pages=Array.isArray(d.pages)?d.pages:[];
+  var inp=d.inputs||{};["kw","under","a1","a2","wish","shareInput","pptManual","manualTitle","manualQuote"].forEach(function(k){var m={kw:"kwInput",under:"underInput",a1:"a1Input",a2:"a2Input",wish:"wishInput",shareInput:"shareInput",pptManual:"pptManual",manualTitle:"manualTitle",manualQuote:"manualQuote"}[k];if($(m))$(m).value=inp[k]||"";});
+  if(pages.length){$("fileInfo").style.display="block";$("fileInfo").textContent="已从本机恢复原书：共 "+pages.length+" 页。";}
+  if(cands.length)renderCands();
+  if(chosen)showLocked();
+  if(state.i)show("r2",md(state.i));if(state.a1)show("r3",md(state.a1));if(state.a2)show("r4",md(state.a2));if(state.inter)show("r5",md(state.inter));
+  if(state.share)show("r6",md(state.share.split("===PPTJSON===")[0]));
+  [state.i,state.a1,state.a2,state.inter,state.share].forEach(function(v,i){if(v)mark(i+2,"done");});
+  if(chosen||state.i||state.a1)stat("bootState","已恢复上次进度；换书请点「重新开始」");
+}
+function resetAll(){if(!confirm("清空当前书名、原书、片段与全部便签？"))return;try{localStorage.removeItem(SAVE_KEY);}catch(e){}location.reload();}
+document.addEventListener("input",saveSoon);document.addEventListener("change",saveSoon);
+
+/* ===== AI 调用：字段按后端上限截断；120s 超时；错误分类 ===== */
 async function llm(payload){
-  var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  var d=await r.json().catch(function(){return{};});
-  if(!r.ok||!d.ok)throw new Error((d&&d.error)||("HTTP "+r.status));
+  var body={step:payload.step,segtype:payload.segtype||"how",words:payload.words||"std"};
+  for(var k in FIELD_LIM){if(payload[k]!=null){var v=String(payload[k]);body[k]=v.slice(0,FIELD_LIM[k]);}}
+  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},120000),r,d;
+  try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});}
+  catch(e){throw new Error(e&&e.name==="AbortError"?"请求超时（120 秒），请重试":"网络连接失败，请检查网络后重试");}
+  finally{clearTimeout(tm);}
+  if(r.status===429)throw new Error("拆书请求太频繁（每小时 40 次额度），请稍后再试");
+  try{d=await r.json();}catch(e){throw new Error("服务返回异常（HTTP "+r.status+"），请稍后再试");}
+  if(!r.ok||!d||d.ok===false)throw new Error((d&&(d.error||d.msg))||("服务异常（HTTP "+r.status+"）"));
   return d;
 }
 function common(){return{book:$("book").value.trim(),segtype:$("segtype").value,words:$("words").value};}
-function guard(needChosen){if(busy){alert("上一项还在生成，请稍候");return true;}
-  if(!$("book").value.trim()){stat("bootState","请先填写书名",1);return true;}
-  if(needChosen&&!chosen){stat("bootState","请先在步骤 1 锁定一个片段",1);scrollTo(0,document.getElementById("s1").offsetTop-70);return true;}
-  return false;}
+function guard(needChosen){
+  if(busy){alert("上一项还在生成，请稍候");return true;}
+  if(parsing){alert("原书还在解析，请稍候");return true;}
+  if(!$("book").value.trim()){stat("bootState","请先填写书名",1);jump(0);return true;}
+  if(needChosen&&!chosen){stat("bootState","请先在步骤 1 锁定一个片段",1);jump(1);return true;}
+  return false;
+}
 
-/* ===== 原书解析 ===== */
+/* ===== 原书解析（仅本机） ===== */
 function cleanText(t){return t.split("\n").map(function(x){return x.trim();}).filter(Boolean).join("\n").replace(/([\u4e00-\u9fa5])\n([\u4e00-\u9fa5])/g,"$1$2");}
 function paginate(text,size){size=size||1300;var a=[];for(var i=0;i<text.length;i+=size)a.push({page:a.length+1,text:text.slice(i,i+size)});return a;}
 async function parsePDF(file){
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+  if(pdf.numPages>400)throw new Error("PDF 超过 400 页，请先拆分后再导入");
   for(var i=1;i<=pdf.numPages;i++){var p=await pdf.getPage(i),tc=await p.getTextContent(),t="",lastY=null;
     tc.items.forEach(function(it){if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2)t+="\n";t+=it.str;lastY=it.transform[5];});
-    out.push({page:i,text:cleanText(t)});}
+    out.push({page:i,text:cleanText(t)});if(i%50===0)stat("bootState","正在解析第 "+i+" / "+pdf.numPages+" 页…");}
   return out;
 }
 async function parseEpubOrDocx(file){
   var zip=await JSZip.loadAsync(await file.arrayBuffer()),htmls=[];
-  if(file.name.toLowerCase().endsWith(".docx")){var f=zip.file("word/document.xml");if(f){var x=await f.async("string");htmls=[x.replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,"")];}}
-  else{var names=Object.keys(zip.files).filter(function(n){return /\.x?html?$/i.test(n);});for(var i=0;i<names.length;i++)htmls.push(await zip.files[names[i]].async("string"));}
+  if(file.name.toLowerCase().endsWith(".docx")){var f=zip.file("word/document.xml");if(!f)throw new Error("docx 内未找到正文");
+    var x=await f.async("string");htmls=[x.replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,"")];}
+  else{var names=Object.keys(zip.files).filter(function(n){return/\.x?html?$/i.test(n);}).sort();
+    if(!names.length)throw new Error("epub 内未找到章节文件");
+    for(var i=0;i<names.length;i++)htmls.push(await zip.files[names[i]].async("string"));}
   var raw=htmls.map(function(h){return new DOMParser().parseFromString(h,"text/html").body.textContent||"";}).join("\n");
   return paginate(cleanText(raw));
 }
@@ -340,13 +463,18 @@ async function parseFile(file){
   return paginate(cleanText(raw));
 }
 async function handleFile(f){
-  if(!f)return;stat("bootState","正在解析 "+f.name+" …");
+  if(!f)return;
+  if(parsing){stat("bootState","上一份原书还在解析，请稍候",1);$("file").value="";return;}
+  parsing=true;stat("bootState","正在解析 "+f.name+" …");
   try{pages=await parseFile(f);
+    var total=pages.reduce(function(n,p){return n+p.text.length;},0);
+    if(!pages.length||!total)throw new Error("未解析出文本（可能是扫描件/图片 PDF，或文件为空）");
     if(!$("book").value.trim())$("book").value=f.name.replace(/\.[^.]+$/,"");
     $("fileInfo").style.display="block";
-    $("fileInfo").textContent="已解析《"+f.name+"》：共 "+pages.length+" 页 / "+pages.reduce(function(n,p){return n+p.text.length;},0)+" 字。原文只留在你的浏览器内。";
-    stat("bootState","解析完成，可以出拆页了");
+    $("fileInfo").textContent="已解析《"+f.name+"》：共 "+pages.length+" 页 / "+total+" 字。原文只留在你的浏览器内。";
+    stat("bootState",total<500?"解析出的文字很少（"+total+" 字），出拆页效果可能不佳":"解析完成，可以出拆页了");save();
   }catch(e){stat("bootState","解析失败："+(e&&e.message||e),1);}
+  parsing=false;$("file").value="";
 }
 $("drop").onclick=function(){$("file").click();};
 $("file").onchange=function(){handleFile(this.files&&this.files[0]);};
@@ -354,7 +482,99 @@ $("drop").ondragover=function(e){e.preventDefault();this.classList.add("over");}
 $("drop").ondragleave=function(){this.classList.remove("over");};
 $("drop").ondrop=function(e){e.preventDefault();this.classList.remove("over");handleFile(e.dataTransfer.files&&e.dataTransfer.files[0]);};
 
-/* ===== 1 拆页 ===== */
+/* ===== 站内选书：index → books/<id> → memoirs/<mid>.texts[].quote → 锁定片段 ===== */
+var HOT=[],hotLoaded=false,pickBook=null,pickMemoirs=[],pickMemoir=null,pickTopic="",pickMid=null;
+async function loadJSON(path){
+  var r=await fetch(path);if(!r.ok)throw new Error("HTTP "+r.status);
+  if(path.endsWith(".gz")){
+    /* 先整体取字节再流式解压：不依赖 r.body（兼容旧内核/代理），解压失败才回退同名非压缩 .json */
+    if(typeof DecompressionStream!=="undefined"){
+      try{
+        var buf=await r.arrayBuffer();
+        var txt=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+        return JSON.parse(txt);
+      }catch(e){}
+    }
+    var alt=path.replace(/\.gz$/,"");if(alt===path)throw new Error("gzip 不受支持");
+    var r2=await fetch(alt);if(!r2.ok)throw new Error("浏览器不支持 gzip 解压，且无非压缩版本（HTTP "+r2.status+"）");
+    return await r2.json();
+  }
+  return await r.json();
+}
+async function openPicker(){
+  $("pickBg").classList.add("on");$("pickStep1").style.display="";$("pickStep2").style.display="none";$("pickStep3").style.display="none";
+  $("pickTitle").textContent="📚 从拆经典选书";
+  if(hotLoaded){pickSearch();return;}
+  $("pickBooks").innerHTML="<div class='mstate'>正在载入书库…</div>";
+  try{
+    var idx;
+    try{idx=await loadJSON("/hot/index.json.gz");}catch(e){idx=await loadJSON("/hot/index.json");}
+    /* index.memCount 不可靠（634 本有拆页却记 0）：用 memoir-index（拆页id→bookId）反推每本书真实拆页数 */
+    var mIdx=null;
+    try{mIdx=await loadJSON("/hot/memoir-index.json");}catch(e){mIdx=null;}
+    var real={};
+    if(mIdx)for(var k in mIdx){var bid=mIdx[k];real[bid]=(real[bid]||0)+1;}
+    HOT=(idx||[]).map(function(b){var n=real[b.id];return{id:b.id,title:b.title,author:b.author,tags:b.tags,image:b.image,memCount:(mIdx?(n||0):(n!=null?n:(b.memCount||0)))};})
+      .filter(function(b){return b.memCount>0;}).sort(function(a,b){return b.memCount-a.memCount;});
+    hotLoaded=true;pickSearch();
+  }catch(e){$("pickBooks").innerHTML="<div class='mstate'>书库载入失败："+esc(e&&e.message||e)+"</div>";}
+}
+function closePicker(){$("pickBg").classList.remove("on");}
+function pickSearch(){
+  var q=($("pickQ").value||"").trim().toLowerCase();
+  var list=!q?HOT:HOT.filter(function(b){return ((b.title||"")+" "+(b.author||"")+" "+(b.tags||"")).toLowerCase().indexOf(q)>=0;});
+  $("pickBooks").innerHTML=list.length?list.slice(0,60).map(function(b,i){
+    return "<div class='bk' onclick='openBook("+i+",$('pickQ').value)'><img loading='lazy' src='"+esc(b.image||"")+"' alt='' onerror='this.style.visibility=\"hidden\"'><div class='bi'><b>"+esc(b.title)+"</b><span>"+esc(b.author||"")+"</span></div><span class='mn'>"+(b.memCount||0)+" 个拆页</span></div>";
+  }).join("")+(list.length>60?"<div class='note'>仅显示前 60 本，可输入关键词缩小范围。</div>":""):"<div class='mstate'>没有匹配的书，换个关键词</div>";
+  $("pickBooks").dataset.q=JSON.stringify(list.slice(0,60));
+}
+async function openBook(i,q){
+  var list=JSON.parse($("pickBooks").dataset.q||"[]"),b=list[i];if(!b)return;
+  pickBook=b;
+  $("pickStep1").style.display="none";$("pickStep2").style.display="";
+  $("pickStep2").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a> · "+esc(b.title)+"</div><div class='mstate'>正在载入拆页…</div>";
+  try{
+    var d=await loadJSON("/hot/books/"+b.id+".json");
+    pickMemoirs=(d&&d.memoirs)||[];
+    if(!pickMemoirs.length){$("pickStep2").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a></div><div class='mstate'>这本书暂无拆页</div>";return;}
+    $("pickStep2").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a> · "+esc(b.title)+" · 共 "+pickMemoirs.length+" 个拆页</div><div class='pick-h'>选一个拆页（主题）</div>"+pickMemoirs.map(function(m,k){
+      return "<div class='mp' onclick='openMemoir("+k+")'><b>"+esc(m.topic||("拆页 "+(k+1)))+"</b><span>"+(m.createdAt?new Date(m.createdAt).toISOString().slice(0,10)+" · ":"")+((m.textsCount||0)||(m.textsCount===0?0:""))+" 段原文</span></div>";
+    }).join("");
+  }catch(e){$("pickStep2").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a></div><div class='mstate'>拆页载入失败："+esc(e&&e.message||e)+"</div>";}
+}
+function pickBack1(){$("pickStep1").style.display="";$("pickStep2").style.display="none";$("pickStep3").style.display="none";pickSearch();}
+function pickBack2(){$("pickStep2").style.display="";$("pickStep3").style.display="none";}
+async function openMemoir(k){
+  var m=pickMemoirs[k];if(!m)return;
+  pickTopic=String(m.topic||"拆页 "+(k+1));pickMid=m.id;
+  $("pickStep2").style.display="none";$("pickStep3").style.display="";
+  $("pickStep3").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a> · <a onclick='pickBack2()'>"+esc(pickBook.title)+"</a> · "+esc(m.topic||"")+"</div><div class='mstate'>正在载入原文…</div>";
+  try{
+    var d=await loadJSON("/hot/memoirs/"+m.id+".json.gz");
+    pickMemoir=d||{};
+    var texts=(pickMemoir.texts||[]).map(function(t){return String((t&&t.quote)||"").trim();}).filter(Boolean);
+    if(!texts.length){$("pickStep3").innerHTML="<div class='crumb'><a onclick='pickBack2()'>← 拆页列表</a></div><div class='mstate'>这个拆页没有原文段落</div>";return;}
+    var head=(pickMemoir.topic||m.topic||"");
+    $("pickStep3").innerHTML="<div class='crumb'><a onclick='pickBack1()'>← 书库</a> · <a onclick='pickBack2()'>"+esc(pickBook.title)+"</a> · "+esc(head)+"</div><div class='pick-h'>点一段原文，锁定为当前片段（共 "+texts.length+" 段）</div><div class='cands'>"+texts.map(function(q,i){
+      var preview=q.length>1200?q.slice(0,1200)+"…":q;
+      return "<div class='cand' onclick='pickQuote("+i+")'><b>原文段 "+(i+1)+" <span class='pg'>"+q.length+" 字</span></b><div class='q'>"+esc(preview)+"</div></div>";
+    }).join("")+"</div><div class='note'>站内拆页的原文即拆书家当期逐字摘录；锁定后照常走步骤 2–7。</div>";
+    $("pickStep3").dataset.texts=JSON.stringify(texts);
+  }catch(e){$("pickStep3").innerHTML="<div class='crumb'><a onclick='pickBack2()'>← 拆页列表</a></div><div class='mstate'>原文载入失败："+esc(e&&e.message||e)+"</div>";}
+}
+function pickQuote(i){
+  var texts=JSON.parse($("pickStep3").dataset.texts||"[]"),q=texts[i];if(!q)return;
+  if(q.length>8000)q=q.slice(0,8000);
+  var topic=pickTopic,mid=pickMid;
+  chosen={title:pickBook.title+" · "+topic,page:"拆经典 #"+mid+" · 第 "+(i+1)+" 段",quote:q};
+  selIdx=-1;cands=[];
+  if(!$("book").value.trim()||confirm("把书名换成「"+pickBook.title+"」？"))$("book").value=pickBook.title;
+  renderCands();showLocked();mark(1,"done");save();closePicker();
+  stat("bootState","已从拆经典锁定片段：《"+pickBook.title+"》· "+topic+" · 请核对原文，下一步到步骤 2 写 I 便签");jump(2);
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("pickBg").classList.contains("on"))closePicker();});
+
+/* ===== 1 拆页：点选 → 锁定（两段式） ===== */
 function pickPages(){
   var kw={how:["步骤","原则","方法","建议","应该","首先","第一","第二","做法","规则"],what:["是指","定义","所谓","就是","意味着","本质"],why:["因为","原因","由于","之所以","目的是","为了"],case:["例如","比如","有一次","案例","故事","他说","我问"]}[$("segtype").value]||["方法","步骤"];
   var scored=pages.map(function(p){var n=0;kw.forEach(function(k){n+=(p.text.split(k).length-1);});return{p:p,n:n};});
@@ -363,171 +583,316 @@ function pickPages(){
 }
 async function doSeg(){
   if(guard(false))return;
-  if(!pages.length){show("r1","<div class='warn'>还没有原书内容。请先在上方导入原书文件。</div>");return;}
-  busy=true;spin("bootState","大模型正在筛选候选拆页…");mark(1,"run");
-  var sel=pickPages(),src=sel.map(function(p){return"【第"+p.page+"页】\n"+p.text;}).join("\n\n").slice(0,30000);
-  try{var d=await llm(Object.assign(common(),{step:"seg",src:src}));
-    cands=(d.json&&d.json.candidates)||[];
-    if(!cands.length)throw new Error("没有筛出候选");
-    chosen=null;renderCands();mark(1,"done");stat("bootState","筛出 "+cands.length+" 个候选，点一个锁定");
+  busy=true;mark(1,"run");
+  try{
+    if(!pages.length)throw new Error("还没有原书内容。请先在上方导入原书文件");
+    spin("bootState","大模型正在筛选候选拆页…");
+    var sel=pickPages(),src=sel.map(function(p){return"【第"+p.page+"页】\n"+p.text;}).join("\n\n").slice(0,30000);
+    if(!src.trim())throw new Error("原书里没有可用文本，无法筛候选");
+    var d=await llm(Object.assign(common(),{step:"seg",src:src}));
+    cands=(d.json&&Array.isArray(d.json.candidates))?d.json.candidates:[];
+    if(!cands.length)throw new Error("没有筛出候选，换个拆页类型再试");
+    chosen=null;selIdx=-1;renderCands();mark(1,"done");stat("bootState","筛出 "+cands.length+" 个候选，点一个选中，再点「锁定选中的片段」");save();
   }catch(e){mark(1);stat("bootState","失败："+e.message,1);}
   busy=false;
 }
 function renderCands(){
-  show("r1","<div class='cands'>"+cands.map(function(c,i){
-    return "<div class='cand"+(chosen===c?" sel":"")+"' onclick='lockCand("+i+")'><b>"+esc(c.title)+" <span style='color:var(--mute);font-weight:600;font-size:12px'>"+esc(c.page||"")+"</span></b><div class='why'>"+esc(c.reason||"")+"</div><div class='q'>"+esc(c.quote||"")+"</div></div>";
-  }).join("")+"</div>");
+  if(!cands.length){show("r1","");return;}
+  show("r1","<h4 class='sub-h'>候选拆页（共 "+cands.length+" 个，点一个选中）</h4><div class='cands"+(chosen?" locked":"")+"'>"+cands.map(function(c,i){
+    return "<div class='cand"+((chosen?chosen:cands[selIdx])===c?" sel":"")+"' data-i='"+i+"' onclick='selCand("+i+")'><b>"+esc(c.title)+" <span class='pg'>"+esc(c.page||"")+"</span></b><div class='why'>"+esc(c.reason||"")+"</div><div class='q'>"+esc(c.quote||"")+"</div></div>";
+  }).join("")+"</div><div class='actions'><button class='btn main' id='btnLock' onclick='lockCand()' "+(chosen||selIdx<0?"disabled":"")+">"+(chosen?"✓ 已锁定":"锁定选中的片段 →")+"</button></div>"+
+    (chosen?"":"<div class='note'>每条候选都附逐字原文；选中后点「锁定」，锁定后才能拆 I 便签。</div>"));
 }
-function lockCand(i){chosen=cands[i];renderCands();showLocked();save();stat("bootState","已锁定："+(chosen.title||"")+" · 可以拆 I 便签了");}
-function showLocked(){var el=document.querySelector("#s1 .locked");
-  if(!el){var d=document.createElement("div");d.className="locked";$("s1").insertBefore(d,$("r1"));}
-  document.querySelector("#s1 .locked").innerHTML="<b>🔒 已锁定片段："+esc(chosen.title||"")+" <span style='color:var(--mute);font-weight:600'>"+esc(chosen.page||"")+"</span></b><div class='q'>"+esc(chosen.quote||"")+"</div>";}
-function setManualSeg(){var t=$("manualTitle").value.trim(),q=$("manualQuote").value.trim();if(!q){alert("请粘贴原文");return;}
-  chosen={title:t||"手动片段",page:"",quote:q};cands=[];renderCands();showLocked();mark(1,"done");save();stat("bootState","已手动设定片段");}
+function selCand(i){if(chosen)return;selIdx=i;renderCands();saveSoon();}
+function lockCand(){
+  if(chosen)return;
+  if(selIdx<0){stat("bootState","请先点一个候选选中它",1);return;}
+  chosen=cands[selIdx];renderCands();showLocked();save();
+  stat("bootState","已锁定："+(chosen.title||"")+" · 请核对原文是否完整，下一步到步骤 2 写 I 便签");jump(2);
+}
+function showLocked(){
+  var el=document.querySelector("#s1 .locked");
+  if(!el){el=document.createElement("div");el.className="locked";$("s1").insertBefore(el,$("r1"));}
+  el.innerHTML="<b>🔒 已锁定片段："+esc(chosen.title||"")+" <span style='color:var(--mute);font-weight:600'>"+esc(chosen.page||"")+"</span></b>"+
+    "<div class='q'>"+esc(chosen.quote||"")+"</div><div class='note'>请核对是否完整（不超过 2 页、逐字原样）。下一步到步骤 2 写 I 便签。</div>"+
+    "<div class='acts'><button class='btn ghost sm' onclick='unlockSeg()'>重选片段</button><button class='btn main sm' onclick='jump(2)'>去写 I 便签 →</button></div>";
+}
+function unlockSeg(){chosen=null;selIdx=-1;var el=document.querySelector("#s1 .locked");if(el)el.remove();renderCands();save();stat("bootState","已取消锁定，可重新选候选");}
+function setManualSeg(){
+  var t=$("manualTitle").value.trim(),q=$("manualQuote").value.trim();
+  if(!q){alert("请粘贴原文");return;}
+  if(q.length>8000)q=q.slice(0,8000);
+  chosen={title:t||"手动片段",page:"",quote:q};selIdx=-1;renderCands();showLocked();mark(1,"done");save();stat("bootState","已手动设定片段");jump(2);
+}
 
-/* ===== 2 I ===== */
+/* ===== 2 I：AI 候选只填空项，不覆盖已填 ===== */
 async function doKw(){
-  if(guard(true))return;busy=true;spin("iStat","正在找关键词…");
-  try{var d=await llm(Object.assign(common(),{step:"kw",quote:chosen.quote,page:chosen.page}));
-    var j=d.json||{};$("kwInput").value=j.keywords||"";$("underInput").value=j.understanding||"";stat("iStat","已填入候选，可修改后生成 I 便签");
-  }catch(e){stat("iStat","失败："+e.message,1);}busy=false;
+  if(guard(true))return;
+  busy=true;mark(2,"run");
+  try{spin("iStat","正在找关键词…");
+    var d=await llm(Object.assign(common(),{step:"kw",quote:chosen.quote,page:chosen.page}));
+    var j=d.json||{};
+    if(!$("kwInput").value.trim()&&j.keywords)$("kwInput").value=String(j.keywords).slice(0,400);
+    if(!$("underInput").value.trim()&&j.understanding)$("underInput").value=String(j.understanding).slice(0,2000);
+    stat("iStat",(j.keywords||j.understanding)?"已填入候选（只填空项，可修改），可生成 I 便签":"AI 没返回候选，请手动填写");saveSoon();
+  }catch(e){stat("iStat","失败："+e.message,1);}
+  mark(2,state.i?"done":"");busy=false;
 }
 async function doI(){
-  if(guard(true))return;var kw=$("kwInput").value.trim(),under=$("underInput").value.trim();
+  if(guard(true))return;
+  var kw=$("kwInput").value.trim(),under=$("underInput").value.trim();
   if(!kw){show("r2","<div class='warn'>请先回答问题一：关键字词（可点「让 AI 帮我找候选」）</div>");return;}
   if(!under){show("r2","<div class='warn'>请先回答问题二：你对这个片段的理解</div>");return;}
   busy=true;spin("iStat","正在拆 I 便签…");mark(2,"run");
   try{var d=await llm(Object.assign(common(),{step:"i",quote:chosen.quote,page:chosen.page,kw:kw,under:under}));
     state.i=d.text;show("r2",md(state.i));mark(2,"done");stat("iStat","I 便签已生成");save();
-  }catch(e){mark(2);stat("iStat","失败："+e.message,1);}busy=false;
+  }catch(e){mark(2,state.i?"done":"");stat("iStat","失败："+e.message,1);}
+  busy=false;
 }
 /* ===== 3 A1 / 4 A2 ===== */
 async function doA1(){
-  if(guard(true))return;var v=$("a1Input").value.trim();if(!v){show("r3","<div class='warn'>请先写你的真实旧事</div>");return;}
+  if(guard(true))return;var v=$("a1Input").value.trim();
+  if(!v){show("r3","<div class='warn'>请先写你的真实旧事</div>");return;}
   busy=true;spin("a1Stat","正在写 A1 便签…");mark(3,"run");
   try{var d=await llm(Object.assign(common(),{step:"a1",quote:chosen.quote,a1:v}));state.a1=d.text;show("r3",md(state.a1));mark(3,"done");stat("a1Stat","A1 便签已生成");save();}
-  catch(e){mark(3);stat("a1Stat","失败："+e.message,1);}busy=false;
+  catch(e){mark(3,state.a1?"done":"");stat("a1Stat","失败："+e.message,1);}
+  busy=false;
 }
 async function doA2(){
-  if(guard(true))return;var v=$("a2Input").value.trim();if(!v){show("r4","<div class='warn'>请先写你的真实未来场景</div>");return;}
+  if(guard(true))return;var v=$("a2Input").value.trim();
+  if(!v){show("r4","<div class='warn'>请先写你的真实未来场景</div>");return;}
   busy=true;spin("a2Stat","正在写 A2 便签…");mark(4,"run");
   try{var d=await llm(Object.assign(common(),{step:"a2",quote:chosen.quote,a2:v}));state.a2=d.text;show("r4",md(state.a2));mark(4,"done");stat("a2Stat","A2 便签已生成");save();}
-  catch(e){mark(4);stat("a2Stat","失败："+e.message,1);}busy=false;
+  catch(e){mark(4,state.a2?"done":"");stat("a2Stat","失败："+e.message,1);}
+  busy=false;
 }
-/* ===== 5 互动 ===== */
+/* ===== 5 互动：3 选项可点选回填 ===== */
 async function doInterHint(){
-  if(guard(true))return;busy=true;spin("interStat","正在给 3 个选项…");
-  try{var d=await llm(Object.assign(common(),{step:"interHint",quote:chosen.quote,page:chosen.page,i:state.i}));
-    var o=(d.json&&d.json.options)||[];
-    show("r5",o.length?"<ol>"+o.map(function(x){return"<li><b>"+esc(x.form)+"</b> · "+esc(x.purpose||"")+"<br><span style='color:var(--ink2);font-size:13px'>"+esc(x.brief||"")+"</span></li>";}).join("")+"</ol><div class='note'>挑一个方向，用自己的话填进上方输入框，再点「生成互动具体内容」。</div>":"<div class='warn'>没拿到选项，请重试</div>");
-    stat("interStat","已给 3 个选项");
-  }catch(e){stat("interStat","失败："+e.message,1);}busy=false;
+  if(guard(true))return;
+  busy=true;mark(5,"run");
+  try{spin("interStat","正在给 3 个选项…");
+    var d=await llm(Object.assign(common(),{step:"interHint",quote:chosen.quote,page:chosen.page,i:state.i}));
+    interOpts=(d.json&&Array.isArray(d.json.options))?d.json.options:[];
+    if(!interOpts.length)throw new Error("没拿到选项，请重试");
+    show("r5","<h4 class='sub-h'>互动方案候选（点一个采用，可修改）</h4><div class='cands'>"+interOpts.map(function(x,i){
+      return "<div class='cand"+($("wishInput").value.trim()?"":"")+"' data-opt='"+i+"' onclick='adoptInter("+i+")'><b>"+esc(x.form||"")+" <span class='pg'>目的："+esc(x.purpose||"")+"</span></b><div class='why'>"+esc(x.brief||"")+"</div></div>";
+    }).join("")+"</div><div class='note'>点一个选项即填入上方输入框，可修改后点「生成互动具体内容」。</div>");
+    stat("interStat","已给 3 个选项");mark(5,state.inter?"done":"");
+  }catch(e){mark(5,state.inter?"done":"");stat("interStat","失败："+e.message,1);}
+  busy=false;
+}
+function adoptInter(i){
+  var x=interOpts[i];if(!x)return;
+  $("wishInput").value=("【"+(x.form||"")+"｜目的："+(x.purpose||"")+"】"+(x.brief||"")).slice(0,1500);
+  stat("interStat","已采用选项 "+(i+1)+"，可修改后点「生成互动具体内容」");saveSoon();jump(5);
 }
 async function doInter(){
-  if(guard(true))return;var wish=$("wishInput").value.trim();if(!wish){show("r5","<div class='warn'>请先写你想要的互动，或点「让 AI 给 3 个选项」</div>");return;}
+  if(guard(true))return;var wish=$("wishInput").value.trim();
+  if(!wish){show("r5","<div class='warn'>请先写你想要的互动，或点「让 AI 给 3 个选项」</div>");return;}
   busy=true;spin("interStat","正在生成互动…");mark(5,"run");
   try{var d=await llm(Object.assign(common(),{step:"inter",quote:chosen.quote,page:chosen.page,i:state.i,wish:wish}));state.inter=d.text;show("r5",md(state.inter));mark(5,"done");stat("interStat","互动已生成");save();}
-  catch(e){mark(5);stat("interStat","失败："+e.message,1);}busy=false;
+  catch(e){mark(5,state.inter?"done":"");stat("interStat","失败："+e.message,1);}
+  busy=false;
 }
-/* ===== 6 分享稿 ===== */
+
+/* ===== 6 分享稿（PPTJSON 标记缺失有守卫） ===== */
+function parseOutline(text){
+  var o=null,parts=String(text||"").split("===PPTJSON===");
+  if(parts.length>1){try{o=JSON.parse(parts[1].trim().replace(/```json|```/g,""));}catch(e){o=null;}}
+  if(!o){var s=text.indexOf("{"),e2=text.lastIndexOf("}");if(s>=0&&e2>s){try{o=JSON.parse(text.slice(s,e2+1));}catch(e){o=null;}}}
+  return o&&Array.isArray(o.slides)?o:null;
+}
 async function doShare(){
   if(guard(true))return;
   if(!state.i||!state.a1||!state.a2){show("r6","<div class='warn'>请先完成步骤 2、3、4（I / A1 / A2 三张便签）。</div>");return;}
   busy=true;spin("shareStat","正在整合分享稿…");mark(6,"run");
   try{var d=await llm(Object.assign(common(),{step:"share",quote:chosen.quote,page:chosen.page,title:chosen.title,i:state.i,a1:state.a1,a2:state.a2,inter:state.inter||""}));
-    state.share=d.text;var parts=d.text.split("===PPTJSON===");
-    try{state.pptOutline=JSON.parse(parts[1].trim().replace(/```json|```/g,""));}catch(e){state.pptOutline=null;}
-    show("r6",md(parts[0]));mark(6,"done");stat("shareStat","已生成"+(state.pptOutline?"，PPT 大纲已就绪":"（PPT 大纲解析失败，可在步骤 7 手填）"));save();
-  }catch(e){mark(6);stat("shareStat","失败："+e.message,1);}busy=false;
+    state.share=d.text;state.pptOutline=parseOutline(d.text);
+    show("r6",md(d.text.split("===PPTJSON===")[0]));mark(6,"done");
+    stat("shareStat",state.pptOutline?"已生成，PPT 大纲已就绪（"+state.pptOutline.slides.length+" 页）":"已生成；PPT 大纲未解析成功，可到步骤 7 手填或粘贴分享稿重出");save();
+  }catch(e){mark(6,state.share?"done":"");stat("shareStat","失败："+e.message,1);}
+  busy=false;
 }
 async function doImportShare(){
-  var txt=$("shareInput").value.trim();if(!txt){alert("请先粘贴分享稿全文");return;}
+  var txt=$("shareInput").value.trim();
+  if(!txt){alert("请先粘贴分享稿全文");return;}
   if(busy)return;busy=true;spin("importStat","正在从分享稿提取 PPT 大纲…");
-  try{var d=await llm({step:"pptFromShare",book:$("book").value.trim()||"这本书",share:txt.slice(0,14000)});
-    state.share=txt;var o=null,parts=d.text.split("===PPTJSON===");
-    if(parts.length>1){try{o=JSON.parse(parts[1].trim().replace(/```json|```/g,""));}catch(e){}}
-    if(!o){var s=d.text.indexOf("{"),e2=d.text.lastIndexOf("}");if(s>=0&&e2>s){try{o=JSON.parse(d.text.slice(s,e2+1));}catch(e){}}}
-    if(!o)throw new Error("未能解析出 PPT 大纲");
-    state.pptOutline=o;renderPptPreview(o);stat("importStat","PPT 大纲已就绪（"+((o.slides||[]).length)+" 页），到步骤 7 生成文件");mark(6,"done");save();
-  }catch(e){stat("importStat","失败："+e.message,1);}busy=false;
+  try{var d=await llm({step:"pptFromShare",book:$("book").value.trim()||"这本书",share:txt});
+    state.share=txt;var o=parseOutline(d.text);
+    if(!o)throw new Error("未能解析出 PPT 大纲，请检查分享稿或手动填写");
+    state.pptOutline=o;prepPpt(o);mark(6,"done");stat("importStat","PPT 大纲已就绪（"+o.slides.length+" 页），到步骤 7 生成文件");save();
+  }catch(e){stat("importStat","失败："+e.message,1);}
+  busy=false;
 }
 
-/* ===== 7 PPT ===== */
-function pptKindOf(sl,idx,len){var k=(sl.kind||"").toLowerCase();if(k)return k;if(idx===0)return"cover";if(idx===len-1)return"thanks";if(idx===1)return"intro";if(idx===2)return"quote";return"body";}
+/* ===== 7 PPT：移植参考规整规则（互动一段式 / A1·A2 段落式 / 行动步骤自动加粗 / 核心行放大主色 / 原文页逐字） ===== */
+function pptKindOf(sl,idx,len){var k=String((sl&&sl.kind)||"").toLowerCase();if(k)return k;if(idx===0)return"cover";if(idx===len-1)return"thanks";if(idx===1)return"intro";if(idx===2)return"quote";return"body";}
 function pptVisLen(s){var t=String(s==null?"":s).replace(/^\s*##\s*/,"").replace(/\*\*/g,""),n=0;for(var i=0;i<t.length;i++)n+=(t.charCodeAt(i)<128?0.55:1);return n;}
-function pptRows(sl,kind){
-  var all=(sl.lines||[]).map(function(x){return String(x==null?"":x);}).filter(function(x){return x.replace(/\s/g,"")!=="";});
-  if(!all.length)return[["（此页暂无内容，请手动补充）"]];
-  var perPage=(kind==="i"||kind==="a2")?99:(kind==="quote"?8:7),limit=(kind==="i"||kind==="a2")?99999:300;
-  var chunks=[],cur=[],used=0;
-  all.forEach(function(l){var v=pptVisLen(l);if(cur.length&&(used+v>limit||cur.length>=perPage)){chunks.push(cur);cur=[];used=0;}cur.push(l);used+=v;});
-  if(cur.length)chunks.push(cur);
-  if(chunks.length>1&&chunks[chunks.length-1].length<2&&chunks[chunks.length-2].length>3)chunks[chunks.length-1].unshift(chunks[chunks.length-2].pop());
-  return chunks;
+function pptRowCount(text,fs,widthIn){return Math.max(1,Math.ceil(pptVisLen(text)/Math.max(10,Math.floor(widthIn/(fs/72)))));}
+function fitPptFont(text,min,max,K){var n=Math.max(1,Array.from(text||"").length);return Math.max(min,Math.min(max,Math.floor(K/n)));}
+function pptStripLabel(s){
+  return String(s==null?"":s)
+    .replace(/^\s*(?:嵌入时机|嵌入位置|过渡话术|话术|拆书家原话话术|拆书家原话|学员动作|控场提示|降压话术|时间控制|讲师指令|拆书家指令|现场指令|互动指令|详细指令|互动目的|形式|目的|说明|指令)\s*[：:]\s*/g,"")
+    .replace(/^\s*[·•\-—*]\s+/g,"").replace(/^\s*\d+[.、)]\s*/g,"").replace(/\s*\n\s*/g,"").trim();
 }
-function runs(line,dark){ /* ## 核心行 / **加粗** → pptx 文本段 */
-  var core=/^\s*##\s*/.test(line),t=String(line).replace(/^\s*##\s*/,""),parts=t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
-  return parts.map(function(p){var b=/^\*\*[^*]+\*\*$/.test(p);
-    return{text:p.replace(/\*\*/g,""),options:{bold:b||core,color:(b?(dark?PPT_C.CREAM:PPT_C.RED):(core?(dark?PPT_C.WHITE:PPT_C.INK):(dark?PPT_C.CREAM:PPT_C.MUTE))),breakLine:false}};});
+function pptKeepInstruction(s){
+  var t=String(s==null?"":s);
+  if(/^\s*(?:过渡话术|话术|拆书家原话话术|拆书家原话|互动目的|目的|形式|说明)\s*[：:]/.test(t))return"";
+  return pptStripLabel(t);
 }
-function renderPptPreview(o){
-  var slides=(o&&o.slides)||[];if(!slides.length)return;
-  show("r7",slides.map(function(sl,idx){var k=pptKindOf(sl,idx,slides.length),dark=(k==="cover"||k==="thanks");
-    return "<div class='slide"+(dark?" dark":"")+"'><div class='t'>"+esc(sl.title||"")+"</div>"+(sl.lines||[]).map(function(l){return"<div class='l"+(/^\s*##/.test(l)?" core":"")+"'>"+esc(String(l).replace(/^\s*##\s*/,"")).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")+"</div>";}).join("")+"</div>";}).join(""));
+function pptAutoStrong(s,kind){
+  var t=String(s==null?"":s),saved=[];
+  t=t.replace(/\*\*([^*]+)\*\*/g,function(m,m1){saved.push(m1);return"\u0001"+(saved.length-1)+"\u0002";});
+  if(kind==="i")t=t.replace(/(第[一二三四五六七八九十\d]+步[：:、\s]?[^，。；！？,;]{1,20})/g,"**$1**");
+  else if(kind==="a2")t=t.replace(/((?:先|然后|接着|最后|每天|每周|每次)[^，。；！？,;]{1,22})/g,"**$1**");
+  return t.replace(/\u0001(\d+)\u0002/g,function(m,d){return"**"+saved[parseInt(d,10)]+"**";});
 }
+function pptPrep(sl,kind){
+  var all=(Array.isArray(sl&&sl.lines)?sl.lines:[]).map(function(x){return String(x==null?"":x);}).filter(function(x){return x.replace(/\s/g,"")!=="";});
+  if(!all.length)all=["（此页暂无内容，请手动补充）"];
+  if(kind==="inter"){
+    var merged="";
+    all.map(pptKeepInstruction).forEach(function(x){if(!x)return;if(merged&&!/[，。；！？,.!?]$/.test(merged))merged+="，";merged+=x;});
+    return[merged||"（此页暂无内容，请手动补充）"];
+  }
+  if(kind==="a1"||kind==="a2"){
+    var out=[],plain=[];
+    all.forEach(function(l){if(/^\s*##\s*/.test(l)){if(plain.length){out.push(plain.join(""));plain=[];}out.push(l);}else plain.push(pptStripLabel(l));});
+    if(plain.length)out.push(plain.join(""));
+    if(kind==="a2")out=out.map(function(l){return/^\s*##\s*/.test(l)?l:pptAutoStrong(l,"a2");});
+    return out.length?out:["（此页暂无内容，请手动补充）"];
+  }
+  if(kind==="i")return all.map(function(l){return pptAutoStrong(l,"i");});
+  return all;
+}
+/* 归一化：kind 推断 → pptPrep 规整 → 分页（i/a2/inter 不拆页；quote ≤280；其余 ≤300 字/页） */
+function normalizePptSlides(src){
+  var norm=[];
+  src.forEach(function(sl,idx){
+    var kind=pptKindOf(sl,idx,src.length),lines=pptPrep(sl,kind);
+    if(kind==="cover"||kind==="thanks"){norm.push({kind:kind,title:String(sl.title||""),lines:lines.slice(0,3)});return;}
+    var wide=(kind==="i"||kind==="a2"||kind==="inter"),limit=wide?99999:(kind==="quote"?280:300),chunks=[],cur=[],used=0;
+    lines.forEach(function(l){var v=pptVisLen(l);if(cur.length&&used+v>limit){chunks.push(cur);cur=[];used=0;}cur.push(l);used+=v;});
+    if(cur.length)chunks.push(cur);
+    chunks.forEach(function(c,i){var t=String(sl.title||"");if(chunks.length>1)t+="（"+(i+1)+"/"+chunks.length+"）";norm.push({kind:kind,title:t,lines:c});});
+  });
+  return norm;
+}
+/* 标记解析 → 富文本 runs；quote 页 parse=false 逐字原样 */
+function pptRuns(txt,fs,base,boldAll,parse){
+  var core=!!(parse&&/^\s*##\s*/.test(txt)),t=String(txt==null?"":txt);
+  if(parse)t=t.replace(/^\s*##\s*/,"");
+  var segs=parse?t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean):[t];
+  return segs.map(function(seg){
+    var em=!!(parse&&/^\*\*[^*]+\*\*$/.test(seg));
+    return{text:parse?seg.replace(/\*\*/g,""):seg,options:{bold:!!(em||core||boldAll),color:(em||core)?PPT_C.RED:base,fontSize:core?fs+2:fs,fontFace:PPT_FONT}};
+  });
+}
+function prepPpt(o){
+  pptNorm=normalizePptSlides((o&&o.slides)||[]);pptCur=Math.min(pptCur,Math.max(0,pptNorm.length-1));
+  renderPptPreview();
+}
+function slideHtml(sl,idx){
+  var dark=(sl.kind==="cover"||sl.kind==="thanks"),parse=(sl.kind!=="quote");
+  var tfs=fitPptFont(String(sl.title||""),12,18,240);
+  return "<div class='slide"+(dark?" dark":"")+"' style='--tfs:"+tfs+"px'><div class='t'>"+esc(sl.title||"")+"</div>"+(sl.lines||[]).map(function(l){
+    var core=!!(parse&&/^\s*##/.test(l)),raw=String(l);if(parse)raw=raw.replace(/^\s*##\s*/,"");
+    var s=esc(raw);if(parse)s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    return"<div class='l"+(core?" core":"")+"'>"+s+"</div>";}).join("")+"</div>";
+}
+function renderPptPreview(){
+  var n=pptNorm.length,box=$("r7");
+  if(!n){box.innerHTML="";$("btnFull").style.display="none";return;}
+  $("btnFull").style.display="inline-flex";
+  box.innerHTML="<div class='pptbar'><button class='btn ghost sm' onclick='pptGo(-1)' "+(pptCur===0?"disabled":"")+">‹ 上一页</button>"+
+    "<span class='pgn'>"+(pptCur+1)+" / "+n+"</span><button class='btn ghost sm' onclick='pptGo(1)' "+(pptCur===n-1?"disabled":"")+">下一页 ›</button>"+
+    "<span class='dots'>"+pptNorm.map(function(_,i){return"<span class='dot"+(i===pptCur?" on":"")+"' onclick='pptTo("+i+")'></span>";}).join("")+"</span></div>"+
+    "<div class='pptstage'>"+slideHtml(pptNorm[pptCur],pptCur)+"</div>";
+  if($("pptFullBox").classList.contains("on")){$("pptFullIn").innerHTML=slideHtml(pptNorm[pptCur],pptCur);$("pptFullPgn").textContent=(pptCur+1)+" / "+n;}
+}
+function pptGo(d){pptTo(pptCur+d);}
+function pptTo(i){pptCur=Math.max(0,Math.min(pptNorm.length-1,i));renderPptPreview();}
+function pptFull(on){$("pptFullBox").classList.toggle("on",on);renderPptPreview();}
+document.addEventListener("keydown",function(e){if(!$("pptFullBox").classList.contains("on"))return;
+  if(e.key==="Escape")pptFull(false);else if(e.key==="ArrowRight"||e.key===" ")pptGo(1);else if(e.key==="ArrowLeft")pptGo(-1);});
+
 function doPpt(){
   var o=state.pptOutline,m=$("pptManual").value.trim();
-  if(m){try{o=JSON.parse(m.replace(/```json|```/g,""));}catch(e){stat("pptStat","手动大纲不是合法 JSON",1);return;}}
-  if(!o){stat("pptStat","还没有 PPT 大纲：请先生成分享稿（步骤 6），或在上方手动填写大纲",1);return;}
-  if(typeof PptxGenJS==="undefined"){stat("pptStat","PPT 组件未加载（检查网络）",1);return;}
-  spin("pptStat","正在生成 PPT…");mark(7,"run");
+  if(m){try{o=JSON.parse(m.replace(/```json|```/g,""));}catch(e){stat("pptStat","手动大纲不是合法 JSON",1);show("r7","<div class='warn'>手动大纲不是合法 JSON，请按提示格式填写，或留空用分享稿的大纲。</div>");return;}}
+  if(!o||!Array.isArray(o.slides)||!o.slides.length){stat("pptStat","还没有 PPT 大纲：请先生成分享稿（步骤 6），或在上方手动填写大纲",1);return;}
+  if(typeof PptxGenJS==="undefined"){stat("pptStat","PPT 组件未加载（检查网络后刷新）",1);return;}
+  busy=true;spin("pptStat","正在生成 PPT…");mark(7,"run");
   try{
-    var pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";pptx.author="三张便签工作台 · 小蛮腰·拆AI";pptx.title="拆书分享：《"+($("book").value.trim()||"这本书")+"》";
-    var SW=10,SH=5.625,src=o.slides||[];
-    var norm=[];src.forEach(function(sl,idx){var k=pptKindOf(sl,idx,src.length);if(k==="cover"||k==="thanks"){norm.push({kind:k,title:sl.title||"",lines:(sl.lines||[]).slice(0,3)});return;}
-      var ch=pptRows(sl,k);ch.forEach(function(c,i){var t=String(sl.title||"");if(ch.length>1)t+="（"+(i+1)+"/"+ch.length+"）";norm.push({kind:k,title:t,lines:c});});});
-    norm.forEach(function(sl){
-      var k=sl.kind,dark=(k==="cover"||k==="thanks"),s=pptx.addSlide();s.background={color:dark?PPT_C.DEEP:PPT_C.SOFT};
-      var all=sl.lines||[];
-      if(k==="cover"){
-        s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:0.34,h:SH,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
-        s.addShape(pptx.ShapeType.ellipse,{x:7.4,y:-1.5,w:4.2,h:4.2,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
-        s.addText("拆 书 分 享",{x:0.95,y:0.7,w:6,h:0.32,fontSize:11,color:PPT_C.GOLD,bold:true,charSpacing:6,fontFace:PPT_FONT});
-        s.addShape(pptx.ShapeType.rect,{x:0.95,y:1.15,w:0.62,h:0.055,fill:{color:PPT_C.GOLD},line:{color:PPT_C.GOLD}});
-        var book=String(sl.title||"").replace(/\*+/g,""),theme=String(all[0]||"").replace(/\*+/g,"");
-        var n=Math.max(1,Array.from(book).length),fs=Math.max(22,Math.min(38,Math.floor(16/n)));
-        s.addText(book,{x:0.95,y:1.45,w:6.2,h:1.2,fontSize:fs,bold:true,color:PPT_C.WHITE,fontFace:PPT_FONT,valign:"mid"});
-        s.addText(theme,{x:0.95,y:2.75,w:6.2,h:0.6,fontSize:14,color:PPT_C.CREAM,fontFace:PPT_FONT});
-        s.addText(all.slice(1,3).join("   ·   ").replace(/\*+/g,""),{x:0.95,y:4.6,w:6.2,h:0.4,fontSize:11,color:PPT_C.GOLD,fontFace:PPT_FONT});
+    var pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";
+    pptx.author="三张便签工作台 · 小蛮腰·拆AI";pptx.title="拆书分享：《"+($("book").value.trim()||"这本书")+"》";
+    var C=PPT_C,SW=10,SH=5.625,slides=normalizePptSlides(o.slides);
+    slides.forEach(function(sl,idx){
+      var kind=sl.kind,dark=(kind==="cover"||kind==="thanks"),all=sl.lines||[],s=pptx.addSlide();
+      s.background={color:dark?C.DEEP:C.SOFT};
+      if(kind==="cover"){
+        s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:0.34,h:SH,fill:{color:C.RED},line:{color:C.RED}});
+        s.addShape(pptx.ShapeType.ellipse,{x:7.4,y:-1.5,w:4.2,h:4.2,fill:{color:C.RED},line:{color:C.RED}});
+        s.addShape(pptx.ShapeType.ellipse,{x:8.2,y:-0.9,w:2.6,h:2.6,fill:{color:C.DEEP,transparency:35},line:{color:C.DEEP,transparency:100}});
+        s.addText("拆 书 分 享",{x:0.95,y:0.7,w:6,h:0.32,fontSize:11,color:C.GOLD,bold:true,charSpacing:6,fontFace:PPT_FONT});
+        s.addShape(pptx.ShapeType.rect,{x:0.95,y:1.15,w:0.62,h:0.055,fill:{color:C.GOLD},line:{color:C.GOLD}});
+        var book=String(sl.title||"").replace(/\*+/g,""),theme=String(all[0]||"").replace(/^\s*##\s*/,"").replace(/\*+/g,""),bfs=fitPptFont(book,26,50,300),tfs=Math.min(fitPptFont(theme,17,38,300),bfs-6);
+        s.addText(book,{x:0.95,y:1.45,w:6.2,h:bfs/72*1.35,fontSize:bfs,bold:true,color:C.WHITE,fontFace:PPT_FONT,valign:"mid"});
+        s.addText(theme,{x:0.95,y:1.55+bfs/72*1.35,w:6.2,h:tfs/72*1.7,fontSize:tfs,bold:true,color:C.CREAM,fontFace:PPT_FONT,valign:"top"});
+        var meta=all.slice(1,3).filter(function(x){return String(x).replace(/\*+/g,"").trim();}).map(function(x){return String(x).replace(/\*+/g,"").trim();});
+        if(meta.length)s.addText(meta.join("   ·   "),{x:0.95,y:4.6,w:6.2,h:0.4,fontSize:12,color:C.GOLD,fontFace:PPT_FONT});
         return;
       }
-      if(k==="thanks"){
-        s.addShape(pptx.ShapeType.rect,{x:0,y:2.4,w:SW,h:0.03,fill:{color:PPT_C.GOLD},line:{color:PPT_C.GOLD}});
-        s.addText(String(sl.title||"谢谢"),{x:0.5,y:2.55,w:9,h:0.9,fontSize:40,bold:true,color:PPT_C.WHITE,align:"center",fontFace:PPT_FONT});
-        s.addText(String(all[0]||"THANKS FOR YOUR ATTENTION"),{x:0.5,y:3.5,w:9,h:0.4,fontSize:12,color:PPT_C.CREAM,align:"center",charSpacing:4,fontFace:PPT_FONT});
+      if(kind==="thanks"){
+        s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:0.34,h:SH,fill:{color:C.RED},line:{color:C.RED}});
+        s.addShape(pptx.ShapeType.ellipse,{x:7.6,y:-1.3,w:3.6,h:3.6,fill:{color:C.RED},line:{color:C.RED}});
+        for(var r=0;r<2;r++)for(var c=0;c<3;c++)s.addShape(pptx.ShapeType.ellipse,{x:0.95+c*0.3,y:1.5+r*0.3,w:0.1,h:0.1,fill:{color:C.GOLD},line:{color:C.GOLD}});
+        s.addShape(pptx.ShapeType.rect,{x:0.95,y:2.3,w:0.62,h:0.055,fill:{color:C.GOLD},line:{color:C.GOLD}});
+        s.addText(String(sl.title||"谢谢"),{x:0.5,y:2.5,w:9,h:0.95,fontSize:54,bold:true,color:C.WHITE,align:"center",fontFace:PPT_FONT});
+        s.addText(String(all[0]||"THANKS FOR YOUR ATTENTION"),{x:0.5,y:3.55,w:9,h:0.4,fontSize:14,color:C.CREAM,align:"center",charSpacing:4,fontFace:PPT_FONT});
         return;
       }
-      /* 内容页：标题 + 正文（核心行放大加粗、**加粗**标红） */
-      var tn=Math.max(1,Array.from(String(sl.title||"")).length),tfs=Math.max(16,Math.min(24,Math.floor(20/tn*1.0)));
-      s.addShape(pptx.ShapeType.rect,{x:0.6,y:0.5,w:0.1,h:0.4,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
-      s.addText(String(sl.title||""),{x:0.82,y:0.45,w:8.6,h:0.5,fontSize:tfs,bold:true,color:PPT_C.INK,fontFace:PPT_FONT,valign:"mid"});
-      s.addShape(pptx.ShapeType.rect,{x:0.6,y:1.05,w:8.8,h:0.012,fill:{color:PPT_C.LINE},line:{color:PPT_C.LINE}});
-      var total=all.reduce(function(n,l){return n+pptVisLen(l);},0)+all.length*8;
-      var fs=Math.max(11,Math.min(18,Math.floor(300/Math.max(1,total/8))));
-      var runsAll=[];all.forEach(function(l,i){runs(l,false).forEach(function(r){runsAll.push(r);});if(i<all.length-1)runsAll.push({text:"\n",options:{breakLine:true}});});
-      s.addText(runsAll,{x:0.7,y:1.25,w:8.6,h:4.0,fontSize:fs,color:PPT_C.MUTE,fontFace:PPT_FONT,valign:"top",lineSpacingMultiple:1.25});
+      var tag={intro:"讲师介绍",quote:"原文片段",i:"I 便签 · 讲清方法",a1:"A1 便签 · 反思过去",a2:"A2 便签 · 规划未来",inter:"现场互动",summary:"总结"}[kind]||"拆书分享";
+      s.addText(tag,{x:0.95,y:0.42,w:4,h:0.28,fontSize:11,bold:true,charSpacing:4,color:C.MUTE,fontFace:PPT_FONT});
+      var tfs=fitPptFont(String(sl.title||""),21,24,340);
+      s.addText(String(sl.title||""),{x:0.95,y:0.72,w:8.1,h:0.55,fontSize:tfs,bold:true,color:C.RED,fontFace:PPT_FONT,valign:"mid"});
+      s.addShape(pptx.ShapeType.rect,{x:0.95,y:1.36,w:8.1,h:0.012,fill:{color:C.LINE},line:{color:C.LINE}});
+      var base=(kind==="quote")?C.INK:C.MUTE,bodyFs=16,avail=3.1,need=function(fs){return all.reduce(function(h,l){return h+pptRowCount(l,fs,8.1)*fs/72*1.3+6/72;},0);};
+      while(bodyFs>11&&need(bodyFs)>avail)bodyFs-=1;
+      var runs=[];all.forEach(function(l,i){pptRuns(l,bodyFs,base,false,kind!=="quote").forEach(function(r){runs.push(r);});if(i<all.length-1)runs.push({text:"\n",options:{breakLine:true}});});
+      s.addText(runs,{x:0.95,y:1.5,w:8.1,h:avail,fontSize:bodyFs,color:base,fontFace:PPT_FONT,valign:"top",lineSpacingMultiple:1.3});
+      s.addText("拆书分享 · 三张便签工作台 / "+(idx+1),{x:0.95,y:5.2,w:8.1,h:0.25,fontSize:9,color:C.MUTE,align:"right",fontFace:PPT_FONT});
     });
-    pptx.writeFile({fileName:"拆书分享.pptx"}).then(function(blob){
-      pptBlob=blob;pptFileName="拆书分享-"+($("book").value.trim()||"这本书")+".pptx";
-      $("btnSave").style.display="inline-flex";mark(7,"done");stat("pptStat","PPT 已生成（"+norm.length+" 页），点右侧下载");renderPptPreview(o);
-    });
-  }catch(e){mark(7);stat("pptStat","失败："+(e&&e.message||e),1);}
+    var bookName=$("book").value.trim()||"这本书";
+    pptFileName="拆书分享-"+bookName.replace(/[\\/:*?"<>|]/g,"")+".pptx";
+    var p=(typeof pptx.write==="function")?pptx.write({outputType:"blob"}):pptx.writeFile({fileName:pptFileName});
+    Promise.resolve(p).then(function(res){
+      pptBlob=(typeof Blob!=="undefined"&&res instanceof Blob)?res:null;
+      prepPpt(o);mark(7,"done");
+      stat("pptStat","PPT 已生成（"+slides.length+" 页），点「下载 .pptx」保存");
+      $("btnSave").style.display=pptBlob?"inline-flex":"none";
+      $("btnSaveB64").style.display=pptBlob?"inline-flex":"none";
+      if(!pptBlob)stat("pptStat","PPT 已生成（"+slides.length+" 页），当前环境不支持直接保存，已尝试自动下载");
+      busy=false;
+    },function(err){mark(7);stat("pptStat","失败："+(err&&err.message||err),1);busy=false;});
+  }catch(e){mark(7);stat("pptStat","失败："+(e&&e.message||e),1);busy=false;}
 }
-function pptSave(){if(!pptBlob)return;var a=document.createElement("a");a.href=URL.createObjectURL(pptBlob);a.download=pptFileName;document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+function pptSaveB64(){
+  if(!pptBlob){stat("pptStat","PPT 还没生成，请先点「生成 PPT 文件」",1);return;}
+  try{var fr=new FileReader();fr.onload=function(){var a=document.createElement("a");a.href=fr.result;a.download=pptFileName;document.body.appendChild(a);a.click();a.remove();};fr.readAsDataURL(pptBlob);}
+  catch(e){stat("pptStat","下载失败："+(e&&e.message||e),1);}
+}
+function pptSave(){
+  if(!pptBlob){stat("pptStat","PPT 还没生成，请先点「生成 PPT 文件」",1);return;}
+  try{
+    var a=document.createElement("a");a.href=URL.createObjectURL(pptBlob);a.download=pptFileName;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+  }catch(e){stat("pptStat","下载失败："+(e&&e.message||e),1);}
+}
 
 /* ===== 步骤条 ===== */
-function renderTabs(){$("tabs").innerHTML=STEP_NAMES.map(function(n,i){return "<div class='step-tab' id='tab"+(i+1)+"' onclick=\"document.getElementById('s"+(i+1)+"').scrollIntoView({behavior:'smooth',block:'start'})\"><span class='n'>"+(i+1)+"</span>"+n+"</div>";}).join("");}
+function renderTabs(){
+  $("tabs").innerHTML=STEP_NAMES.map(function(n,i){return "<div class='step-tab' role='button' tabindex='0' aria-label='直达步骤 "+(i+1)+" "+n+"' onclick=\"jump("+(i+1)+")\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();jump("+(i+1)+")}\"><span class='n'>"+(i+1)+"</span>"+n+"</div>";}).join("");
+}
 renderTabs();restore();
 </script>
 </body>
