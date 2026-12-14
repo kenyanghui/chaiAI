@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import skills from '../data/skills'
+import ChinaMap from '../components/ChinaMap'
+import DeliveryPanel from '../components/DeliveryPanel'
+import { provinceAgg, trainerAgg, overview, nearestBranches } from '../data/branchStats'
+import { CITY_TO_PROVINCE, PROVINCES } from '../data/chinaGeo'
 
 // ===== 合作模式（与构建脚本 /tmp/octopus/csb/build_buddy.py 的 MODES 同源，改文案两边同步）=====
 const MODES = {
@@ -469,6 +473,21 @@ export default function Chaibuddy() {
 
   const recCount = useMemo(() => people.filter(p => p.m && p.m.length > 0).length, [people])
 
+  const ov = useMemo(() => overview(people) || { total: 0, branches: 0, certified: 0, level3: 0, level2: 0, provinces: 0 }, [people])
+  const provAgg = useMemo(() => provinceAgg(people) || [], [people])
+  const trainersAll = useMemo(() => trainerAgg(people) || [], [people])
+  const [selProv, setSelProv] = useState(null)
+  const selTrainers = selProv ? trainersAll.filter(t => CITY_TO_PROVINCE[t.city] === selProv) : trainersAll.slice(0, 60)
+  const selBranches = useMemo(() => nearestBranches(people, selProv) || [], [people, selProv])
+  const mapData = useMemo(() => {
+    const src = Array.isArray(provAgg)
+      ? provAgg.map(d => [d.province || d.name, d.count])
+      : Object.entries(provAgg || {})
+    const acc = {}
+    for (const [k, v] of src) { if (k && k !== '其他' && PROVINCES.includes(k)) acc[k] = v }
+    return acc
+  }, [provAgg])
+
   // 信息图分组（原画廊）
   const byCategory = {}
   for (const cat of categories) byCategory[cat.id] = { cat, items: [] }
@@ -486,21 +505,53 @@ export default function Chaibuddy() {
         <div className="absolute top-0 left-1/3 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-6xl mx-auto px-4 text-center">
           <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border border-amber-500/20 text-amber-500 text-sm">
-            拆书帮全名录 · 83 分舵 · {people.length ? people.length.toLocaleString() : '5473'} 位拆书家 · 共拆AI 找搭子
+            拆书帮 · 全国分舵网络
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-[#1d1d1f] mb-3">chai buddy · 找到你的共拆AI搭子</h1>
+          <h1 className="text-3xl md:text-5xl font-black text-[#1d1d1f] mb-3">
+            全国各地都有组织，<span className="gradient-text">认证讲师就近交付</span>
+          </h1>
           <p className="text-[#6e6e73] max-w-2xl mx-auto leading-relaxed">
-            我们不做「又一个读书会」。我们把拆书帮每一位拆书家的<b className="text-[#1d1d1f]">职业与兴趣标签</b>读出来，
-            对到六种<b className="text-[#1d1d1f]">共拆AI合作模式</b>上——你进来搜到自己，就知道怎么跟我们合作。
+            拆书帮在全国设有分舵，拥有一批通过官方过级认证的三级、二级拆书家。我们首先聚焦 AI 课程：由当地分舵与认证讲师支持就近交付，让你在家门口就能上到拆AI 工作坊。
           </p>
-          <div className="flex items-center justify-center gap-2 flex-wrap mt-5 text-xs text-[#86868b]">
-            <span className="px-3 py-1.5 rounded-full glass border border-white/10">① 搜你的名字 / 分舵 / 职业</span>
-            <span>→</span>
-            <span className="px-3 py-1.5 rounded-full glass border border-white/10">② 看你被推荐的协作模式</span>
-            <span>→</span>
-            <span className="px-3 py-1.5 rounded-full glass border border-white/10">③ 点进去开干，或找站长牵线</span>
-          </div>
         </div>
+      </section>
+
+      {/* ===== 四个数字卡 ===== */}
+      <section className="max-w-6xl mx-auto px-4 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { num: `${ov.total}+`, label: '拆书家名录' },
+            { num: `${ov.branches}`, label: '个已成立分舵' },
+            { num: `${ov.certified}`, label: `位认证拆书家（三级 ${ov.level3} · 二级 ${ov.level2}）` },
+            { num: `${ov.provinces}`, label: '个省区市有组织' },
+          ].map(c => (
+            <div key={c.label} className="apple-card rounded-2xl p-5 text-center">
+              <div className="text-2xl md:text-3xl font-black text-amber-500">{c.num}</div>
+              <div className="text-xs text-[#6e6e73] mt-1">{c.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== 全国组织地图 ===== */}
+      <section className="max-w-6xl mx-auto px-4 mb-14">
+        <h2 className="text-2xl md:text-3xl font-black text-[#1d1d1f] mb-2">我们在哪里 · 点省份看当地的认证讲师</h2>
+        <p className="text-sm text-[#6e6e73] mb-6">按省聚合拆书家分布，点选省份查看当地分舵与可就近交付 AI 课程的认证讲师</p>
+        {!data ? (
+          <div className="glass rounded-2xl border border-white/10 p-10 text-center text-sm text-[#86868b]">名录加载中…</div>
+        ) : (
+          <>
+            <div className="grid md:grid-cols-5 gap-4">
+              <div className="md:col-span-3">
+                <ChinaMap data={mapData} selected={selProv} onSelect={setSelProv} />
+              </div>
+              <div className="md:col-span-2">
+                <DeliveryPanel province={selProv} trainers={selTrainers} branches={selBranches} onReset={() => setSelProv(null)} />
+              </div>
+            </div>
+            <p className="text-[11px] text-[#86868b] mt-4">地图为按省聚合的示意图，非精确行政区划；数据来自拆书帮公开拆书家名录。</p>
+          </>
+        )}
       </section>
 
       {/* ===== 找搭子搜索 ===== */}
