@@ -154,6 +154,17 @@ export default function HotBooks() {
               ? <>共 {stats.totalBooks} 本书 · {stats.booksWithMemoirs} 本已有拆页 · {stats.totalMemoirs} 个拆页</>
               : <>加载中…</>}
           </div>
+
+          {/* 三张便签工作台 · 显要入口 */}
+          <a href="/hot/chaishu.html" className="group mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 mx-auto max-w-3xl rounded-2xl bg-[#0071e3] text-white hover:bg-[#0077ed] transition-all shadow-[0_10px_36px_rgba(0,113,227,.25)] p-5 md:p-6 text-left">
+            <div className="text-3xl">📝</div>
+            <div className="flex-1">
+              <div className="text-[11px] font-semibold tracking-widest opacity-80 mb-1">自己动手拆一本 · 人机协作 RIA</div>
+              <div className="text-lg md:text-xl font-black">三张便签工作台 · 导入原书，自动出拆页，写出 I / A1 / A2，一键做成 PPT</div>
+              <div className="text-xs md:text-sm opacity-90 mt-1">原书只在本机解析不上传 · 先自己思考再 AI 润色 · 拆为己用</div>
+            </div>
+            <span className="text-2xl group-hover:translate-x-1 transition-transform">→</span>
+          </a>
         </div>
       </section>
 

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三张便签工作台 · 拆经典｜小蛮腰·拆AI</title>
+<meta name="description" content="人机协作写出 RIA 三张便签：导入原书 → 自动出拆页 → I / A1 / A2 便签 → 互动 → 分享稿 → 一键 PPT。原书只在本机解析，不上传。">
+<style>
+:root{
+  --bg:#fbfbfd; --bg2:#f5f5f7; --card:#fff; --line:#e8e8ed;
+  --ink:#1d1d1f; --ink2:#6e6e73; --mute:#86868b;
+  --blue:#0071e3; --teal:#00c7be; --gold:#b25000; --green:#17845b;
+  --blue-soft:#eef4ff; --gold-soft:#fdf5e3; --green-soft:#e9f7f0; --warn-soft:#fdf0ec; --warn:#b3492a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 480px at 85% -10%, rgba(0,113,227,.06), transparent 60%),
+  radial-gradient(700px 420px at -5% 105%, rgba(0,199,190,.05), transparent 55%), var(--bg);
+  color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.6; letter-spacing:-.01em; padding-bottom:60px}
+a{color:var(--blue);text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px) saturate(180%);background:rgba(255,255,255,.82);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav .in{max-width:1080px;margin:0 auto;padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between}
+.nav .logo{font-weight:800;font-size:16px;letter-spacing:-.02em}
+.nav .logo b{background:linear-gradient(90deg,#0071e3,#00c7be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .back{font-size:13px;color:var(--ink2);border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:980px;padding:6px 14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:46px 0 10px}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:rgba(0,113,227,.08);border:1px solid rgba(0,113,227,.2);border-radius:999px;padding:6px 16px;margin-bottom:16px}
+h1{margin:0 0 12px;font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+h1 em{font-style:normal;background:linear-gradient(90deg,#0071e3,#00c7be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2);font-size:16px;max-width:720px;margin:0 auto 22px}
+.principles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
+.principles span{font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.principles b{color:var(--ink)}
+
+/* 设置区 */
+.setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.setup h2{font-size:17px;margin:0 0 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:1px;margin-bottom:6px}
+.field input[type=text],.field select,.field textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.drop{margin-top:14px;border:1.5px dashed #c7c7cc;border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--ink2);font-size:14px;background:var(--bg2);transition:.15s}
+.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
+.drop b{color:var(--ink)}
+.fileinfo{display:none;margin-top:10px;font-size:13px;color:var(--green);background:var(--green-soft);border-radius:10px;padding:8px 12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.btn.main{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(0,113,227,.25)}
+.btn.main:hover{background:#0077ed;transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--ink2);border:1px solid var(--line)}
+.btn.ghost:hover{color:var(--ink);border-color:rgba(0,113,227,.4)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.status{font-size:13px;color:var(--ink2);margin-top:10px;min-height:18px}
+.status.err{color:var(--warn)}
+
+/* 步骤条 */
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 14px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step-tab{font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s}
+.step-tab:hover{border-color:rgba(0,113,227,.4)}
+.step-tab .n{display:block;font-size:10px;color:var(--mute);margin-bottom:2px}
+.step-tab.run{border-color:var(--blue);color:var(--blue)}
+.step-tab.done{border-color:rgba(23,132,91,.4);color:var(--green);background:var(--green-soft)}
+
+/* 步骤卡 */
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.step h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:18px;font-weight:800}
+.step h3 .num{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.step .desc{color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.row{grid-template-columns:1fr}}
+.q{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.q label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.q textarea{width:100%;font:inherit;font-size:14px;border:0;background:transparent;outline:none;resize:vertical;min-height:64px}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.locked{background:var(--gold-soft);border:1px solid #f0dcaa;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.locked b{display:block;margin-bottom:4px}
+.locked .q{white-space:pre-wrap;max-height:220px;overflow:auto;font-size:13px;line-height:1.7;margin-top:6px}
+.cands{display:grid;gap:10px}
+.cand{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.15s;background:var(--card)}
+.cand:hover{border-color:rgba(0,113,227,.5);background:var(--blue-soft)}
+.cand.sel{border-color:var(--blue);background:var(--blue-soft)}
+.cand b{display:block;margin-bottom:4px}
+.cand .why{font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.cand .q{white-space:pre-wrap;font-size:12.5px;line-height:1.65;max-height:160px;overflow:auto}
+.out{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.75}
+.out:empty{display:none}
+.out h1,.out h2,.out h3{margin:12px 0 6px;font-size:15.5px}
+.out h3 .num{display:none}
+.out p{margin:0 0 8px}
+.out ul,.out ol{padding-left:22px;margin:0 0 8px}
+.out table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+.out th,.out td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.out th{background:#f4f7fc}
+.out strong{color:var(--ink)}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;color:#7a2e18}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.7}
+/* PPT 预览 */
+.pptwrap{display:grid;gap:12px;margin-top:14px}
+.slide{background:#fff;border:1px solid var(--line);border-radius:10px;aspect-ratio:16/9;padding:18px 22px;overflow:hidden;display:flex;flex-direction:column}
+.slide.dark{background:linear-gradient(135deg,#8E1B22,#C00000);color:#fff}
+.slide .t{font-size:15px;font-weight:800;margin-bottom:8px}
+.slide .l{font-size:11.5px;line-height:1.6;color:var(--ink2)}
+.slide.dark .l{color:#ffe9c7}
+.slide .l.core{font-size:12.5px;font-weight:800;color:var(--ink)}
+.slide.dark .l.core{color:#fff}
+.slide .l strong{color:#b25000}
+.slide.dark .l strong{color:#F5D98B}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:50px;line-height:1.9}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="in">
+  <div class="logo"><b>小蛮腰·拆AI</b>&nbsp;<span style="font-size:12px;color:var(--mute)">/ 拆经典 · 三张便签工作台</span></div>
+  <a class="back" href="/hot/books">← 返回拆经典</a>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="pill">三张便签工作台 · RIA 拆书 · 人机协作</div>
+    <h1>三张便签，<em>拆为己用</em></h1>
+    <p class="sub">导入原书 → 自动出拆页 → 写 I / A1 / A2 三张便签 → 加互动 → 生成分享稿 → 一键做成 PPT。<br>拆书流程：书名 → 原书 → 拆页 → 三张便签 → 互动 → 分享稿 → PPT。</p>
+    <div class="principles">
+      <span><b>直接从原书找原文</b>，逐字不编造</span>
+      <span><b>先自己思考</b>，再 AI 生成，真正实用</span>
+      <span><b>原书只在本机解析</b>，不上传服务器</span>
+    </div>
+  </div>
+
+  <!-- 设置 -->
+  <div class="setup">
+    <h2>输入书名、导入原书、选拆页类型 · 一次设置，后面自动跑</h2>
+    <div class="grid">
+      <div class="field"><label>① 书名</label><input type="text" id="book" placeholder="如：高效能人士的七个习惯"></div>
+      <div class="field"><label>③ 拆页类型</label>
+        <select id="segtype">
+          <option value="how">How 做法型（步骤 / 做法 / 建议）</option>
+          <option value="what">What 定义型（知识点 / 理念）</option>
+          <option value="why">Why 原因型（前因后果）</option>
+          <option value="case">案例故事型（叙述性案例）</option>
+        </select></div>
+      <div class="field"><label>字数口径</label>
+        <select id="words">
+          <option value="std">标准（A1≤300字 / A2≤500字 / I约900字）</option>
+          <option value="short">精简（各减约三分之一）</option>
+          <option value="long">展开（各增约三分之一）</option>
+        </select></div>
+    </div>
+    <div class="drop" id="drop">＋ <b>点击选择原书</b>，或把文件拖到这里<br><span style="font-size:12px;color:var(--mute)">PDF / EPUB / Word(.docx) / TXT / Markdown / HTML · 仅在本机解析，不上传服务器</span></div>
+    <input type="file" id="file" style="display:none" accept=".pdf,.epub,.docx,.txt,.md,.html,.htm">
+    <div class="fileinfo" id="fileInfo"></div>
+    <div class="actions">
+      <button class="btn main" id="btnSeg" onclick="doSeg()">▶ 自动出拆页</button>
+      <button class="btn ghost" onclick="resetAll()">↻ 重新开始</button>
+    </div>
+    <div class="status" id="bootState">AI 引擎：chai 自建拆书管线（GLM）· 每小时 40 次调用额度</div>
+  </div>
+
+  <div class="steps" id="tabs"></div>
+
+  <!-- 1 拆页 -->
+  <div class="step" id="s1">
+    <h3><span class="num">1</span>自动出拆页</h3>
+    <p class="desc">解析原书 → 大模型按类型挑候选 → 你挑一个锁定。每条候选都附逐字原文，点一个锁定后才能拆 I 便签。</p>
+    <div id="r1"></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">只想单独做某一步？跳过选段，手动设定当前片段</summary>
+      <div class="row" style="margin-top:10px">
+        <div class="q"><label>片段标题 / 位置</label><input type="text" id="manualTitle" placeholder="如：积极主动 · 第3页" style="width:100%;font:inherit;font-size:14px;border:0;background:transparent;outline:none"></div>
+        <div class="q"><label>逐字原文（从原书复制，连续、≤2页）</label><textarea id="manualQuote" placeholder="粘贴原文…"></textarea></div>
+      </div>
+      <button class="btn ghost sm" style="margin-top:10px" onclick="setManualSeg()">设为当前片段</button>
+    </details>
+  </div>
+
+  <!-- 2 I -->
+  <div class="step" id="s2">
+    <h3><span class="num">2</span>写 I 便签（讲清方法）</h3>
+    <p class="desc">先回答两个问题，再生成讲解稿。先自己找出关键字词、说清你的理解，AI 再据此拆成讲解稿——你的原话是硬要求，不会被替换。</p>
+    <div class="row">
+      <div class="q"><label>问题一：这个片段的关键字词是什么？（多为动词 / 动作 / 核心概念，用顿号分隔）</label><textarea id="kwInput"></textarea>
+        <button class="btn ghost sm" style="margin-top:6px" onclick="doKw()">让 AI 帮我找候选（可修改）</button></div>
+      <div class="q"><label>问题二：你对这个片段的理解是什么？（用自己的话说清它到底在讲什么）</label><textarea id="underInput"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn main" onclick="doI()">生成 I 便签</button></div>
+    <div class="status" id="iStat"></div>
+    <div class="out" id="r2"></div>
+  </div>
+
+  <!-- 3 A1 -->
+  <div class="step" id="s3">
+    <h3><span class="num">3</span>写 A1 便签（联系过去）</h3>
+    <p class="desc">必须是你真实经历过的事，不能编。拆书铁律：只用真事。</p>
+    <div class="q"><label>你的真实旧事（时间 / 起因 / 经过 / 结果）</label><textarea id="a1Input" placeholder="写一件你亲历的事，越具体越好…"></textarea></div>
+    <div class="actions"><button class="btn main" onclick="doA1()">生成 A1 便签</button></div>
+    <div class="status" id="a1Stat"></div>
+    <div class="out" id="r3"></div>
+  </div>
+
+  <!-- 4 A2 -->
+  <div class="step" id="s4">
+    <h3><span class="num">4</span>写 A2 便签（规划未来）</h3>
+    <p class="desc">真实场景 + 方法套用 + SMART。你打算什么时候、什么场合用这个方法？想做什么？</p>
+    <div class="q"><label>你的真实未来场景（何时 / 何地 / 做什么）</label><textarea id="a2Input" placeholder="写一个具体的场景…"></textarea></div>
+    <div class="actions"><button class="btn main" onclick="doA2()">生成 A2 便签</button></div>
+    <div class="status" id="a2Stat"></div>
+    <div class="out" id="r4"></div>
+  </div>
+
+  <!-- 5 互动 -->
+  <div class="step" id="s5">
+    <h3><span class="num">5</span>加入互动</h3>
+    <p class="desc">先说想要什么样的互动（≤2 分钟），再生成具体内容。没想法？让 AI 给 3 个选项。</p>
+    <div class="q"><label>你想要的互动（≤2 分钟；可描述形式、目的、想让学员做什么。留空则让 AI 给 3 个选项）</label><textarea id="wishInput"></textarea></div>
+    <div class="actions">
+      <button class="btn ghost" onclick="doInterHint()">没想法？让 AI 给 3 个选项</button>
+      <button class="btn main" onclick="doInter()">生成互动具体内容</button>
+    </div>
+    <div class="status" id="interStat"></div>
+    <div class="out" id="r5"></div>
+  </div>
+
+  <!-- 6 分享稿 -->
+  <div class="step" id="s6">
+    <h3><span class="num">6</span>生成分享稿</h3>
+    <p class="desc">开场 → I → A1 → A2 → 收尾，嵌入互动，连贯可照念。</p>
+    <div class="actions"><button class="btn main" onclick="doShare()">生成分享稿</button></div>
+    <div class="status" id="shareStat"></div>
+    <div class="out" id="r6"></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">已经有写好的分享稿？粘贴全文，直接生成 9 页 PPT 大纲</summary>
+      <div class="q" style="margin-top:10px"><textarea id="shareInput" placeholder="粘贴分享稿全文…" style="min-height:120px"></textarea></div>
+      <button class="btn ghost sm" style="margin-top:10px" onclick="doImportShare()">从这份分享稿生成 PPT 大纲</button>
+      <div class="status" id="importStat"></div>
+    </details>
+  </div>
+
+  <!-- 7 PPT -->
+  <div class="step" id="s7">
+    <h3><span class="num">7</span>做成 PPT</h3>
+    <p class="desc">浏览器本地生成 .pptx，无需对话。</p>
+    <details><summary style="cursor:pointer;font-size:13px;color:var(--ink2)">手动填写 PPT 大纲（可选；不填则用步骤 6 的大纲）</summary>
+      <div class="q" style="margin-top:10px"><textarea id="pptManual" placeholder='{"slides":[{"kind":"cover","title":"书名","lines":["主题","署名"]}, …]}' style="min-height:100px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea></div>
+    </details>
+    <div class="actions">
+      <button class="btn gold" onclick="doPpt()">生成 PPT 文件</button>
+      <button class="btn main" id="btnSave" style="display:none" onclick="pptSave()">⬇ 下载 .pptx</button>
+    </div>
+    <div class="status" id="pptStat"></div>
+    <div class="pptwrap" id="r7"></div>
+  </div>
+
+  <footer>三张便签工作台 · 小蛮腰·拆AI · 方法论支持：拆书帮（chaishubang.com）· 拆为己用<br>原书文件仅在你的浏览器内解析，不上传服务器；AI 只接收筛出的候选页与便签文本。</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>
+var API="https://dopenclaw.aibay.asia/cl2-ai/chaishu";
+var pages=[],chosen=null,cands=[],busy=false;
+var state={i:"",a1:"",a2:"",inter:"",share:"",pptOutline:null};
+var SAVE_KEY="chai_sanzhibiao_v1";
+var STEP_NAMES=["拆页","I便签","A1","A2","互动","分享稿","PPT"];
+var STEP_STAT=["bootState","iStat","a1Stat","a2Stat","interStat","shareStat","pptStat"];
+var PPT_C={RED:"C00000",DEEP:"8E1B22",GOLD:"C6A15B",INK:"2E2725",MUTE:"8B7B78",SOFT:"FFF9F7",WHITE:"FFFFFF",CREAM:"F5D98B"};
+var PPT_FONT="Microsoft YaHei",pptBlob=null,pptFileName="";
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function stat(id,msg,err){var e=$(id);e.textContent=msg||"";e.classList.toggle("err",!!err);}
+function spin(id,msg){var e=$(id);e.innerHTML="<span class='spin'></span>"+esc(msg);}
+function mark(n,st){var t=$("tabs").children[n-1];if(!t)return;t.classList.remove("run","done");if(st)t.classList.add(st);}
+function show(id,html){$(id).innerHTML=html;}
+function md(s){ /* 极简 Markdown：标题/粗体/列表/表格/段落 */
+  var t=esc(s||"");
+  t=t.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+  t=t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+  t=t.replace(/^\s*\|(.+)\|\s*\n\s*\|[\s:|-]+\|\s*\n((?:\s*\|.*\|\s*\n?)+)/gm,function(m,h,b){
+    var th=h.split("|").map(function(x){return"<th>"+x.trim()+"</th>";}).join("");
+    var tr=b.trim().split("\n").map(function(r){return"<tr>"+r.split("|").map(function(x){return"<td>"+x.trim()+"</td>";}).join("")+"</tr>";}).join("");
+    return "<table><tr>"+th+"</tr>"+tr+"</table>";});
+  t=t.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>").replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");
+  t=t.replace(/^\s*\d+[.、] (.*)$/gm,"<li>$1</li>");
+  t=t.split(/\n{2,}/).map(function(p){return /^\s*<(h\d|ul|table|li)/.test(p)?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("");
+  return t;
+}
+/* ===== 存档 ===== */
+function snapshot(){return{book:$("book").value,segtype:$("segtype").value,words:$("words").value,chosen:chosen,state:state};}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));}catch(e){}}
+function restore(){try{var d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!d)return;
+  $("book").value=d.book||"";$("segtype").value=d.segtype||"how";$("words").value=d.words||"std";chosen=d.chosen||null;state=d.state||state;
+  if(state.i)show("r2",md(state.i));if(state.a1)show("r3",md(state.a1));if(state.a2)show("r4",md(state.a2));if(state.inter)show("r5",md(state.inter));if(state.share)show("r6",md(state.share.split("===PPTJSON===")[0]));
+  if(chosen)showLocked();[state.i,state.a1,state.a2,state.inter,state.share].forEach(function(v,i){if(v)mark(i+2,"done");});
+  if(state.share)stat("bootState","已恢复上次进度；换书请点「重新开始」");}catch(e){}}
+function resetAll(){if(!confirm("清空当前书名、片段与全部便签？"))return;localStorage.removeItem(SAVE_KEY);location.reload();}
+
+/* ===== AI 调用 ===== */
+async function llm(payload){
+  var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  var d=await r.json().catch(function(){return{};});
+  if(!r.ok||!d.ok)throw new Error((d&&d.error)||("HTTP "+r.status));
+  return d;
+}
+function common(){return{book:$("book").value.trim(),segtype:$("segtype").value,words:$("words").value};}
+function guard(needChosen){if(busy){alert("上一项还在生成，请稍候");return true;}
+  if(!$("book").value.trim()){stat("bootState","请先填写书名",1);return true;}
+  if(needChosen&&!chosen){stat("bootState","请先在步骤 1 锁定一个片段",1);scrollTo(0,document.getElementById("s1").offsetTop-70);return true;}
+  return false;}
+
+/* ===== 原书解析 ===== */
+function cleanText(t){return t.split("\n").map(function(x){return x.trim();}).filter(Boolean).join("\n").replace(/([\u4e00-\u9fa5])\n([\u4e00-\u9fa5])/g,"$1$2");}
+function paginate(text,size){size=size||1300;var a=[];for(var i=0;i<text.length;i+=size)a.push({page:a.length+1,text:text.slice(i,i+size)});return a;}
+async function parsePDF(file){
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+  for(var i=1;i<=pdf.numPages;i++){var p=await pdf.getPage(i),tc=await p.getTextContent(),t="",lastY=null;
+    tc.items.forEach(function(it){if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2)t+="\n";t+=it.str;lastY=it.transform[5];});
+    out.push({page:i,text:cleanText(t)});}
+  return out;
+}
+async function parseEpubOrDocx(file){
+  var zip=await JSZip.loadAsync(await file.arrayBuffer()),htmls=[];
+  if(file.name.toLowerCase().endsWith(".docx")){var f=zip.file("word/document.xml");if(f){var x=await f.async("string");htmls=[x.replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,"")];}}
+  else{var names=Object.keys(zip.files).filter(function(n){return /\.x?html?$/i.test(n);});for(var i=0;i<names.length;i++)htmls.push(await zip.files[names[i]].async("string"));}
+  var raw=htmls.map(function(h){return new DOMParser().parseFromString(h,"text/html").body.textContent||"";}).join("\n");
+  return paginate(cleanText(raw));
+}
+async function parseFile(file){
+  var ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(ext==="pdf")return await parsePDF(file);
+  if(ext==="epub"||ext==="docx")return await parseEpubOrDocx(file);
+  var raw=await file.text();
+  if(ext==="html"||ext==="htm")raw=new DOMParser().parseFromString(raw,"text/html").body.textContent||"";
+  return paginate(cleanText(raw));
+}
+async function handleFile(f){
+  if(!f)return;stat("bootState","正在解析 "+f.name+" …");
+  try{pages=await parseFile(f);
+    if(!$("book").value.trim())$("book").value=f.name.replace(/\.[^.]+$/,"");
+    $("fileInfo").style.display="block";
+    $("fileInfo").textContent="已解析《"+f.name+"》：共 "+pages.length+" 页 / "+pages.reduce(function(n,p){return n+p.text.length;},0)+" 字。原文只留在你的浏览器内。";
+    stat("bootState","解析完成，可以出拆页了");
+  }catch(e){stat("bootState","解析失败："+(e&&e.message||e),1);}
+}
+$("drop").onclick=function(){$("file").click();};
+$("file").onchange=function(){handleFile(this.files&&this.files[0]);};
+$("drop").ondragover=function(e){e.preventDefault();this.classList.add("over");};
+$("drop").ondragleave=function(){this.classList.remove("over");};
+$("drop").ondrop=function(e){e.preventDefault();this.classList.remove("over");handleFile(e.dataTransfer.files&&e.dataTransfer.files[0]);};
+
+/* ===== 1 拆页 ===== */
+function pickPages(){
+  var kw={how:["步骤","原则","方法","建议","应该","首先","第一","第二","做法","规则"],what:["是指","定义","所谓","就是","意味着","本质"],why:["因为","原因","由于","之所以","目的是","为了"],case:["例如","比如","有一次","案例","故事","他说","我问"]}[$("segtype").value]||["方法","步骤"];
+  var scored=pages.map(function(p){var n=0;kw.forEach(function(k){n+=(p.text.split(k).length-1);});return{p:p,n:n};});
+  scored.sort(function(a,b){return b.n-a.n;});
+  return scored.slice(0,14).map(function(x){return x.p;}).sort(function(a,b){return a.page-b.page;});
+}
+async function doSeg(){
+  if(guard(false))return;
+  if(!pages.length){show("r1","<div class='warn'>还没有原书内容。请先在上方导入原书文件。</div>");return;}
+  busy=true;spin("bootState","大模型正在筛选候选拆页…");mark(1,"run");
+  var sel=pickPages(),src=sel.map(function(p){return"【第"+p.page+"页】\n"+p.text;}).join("\n\n").slice(0,30000);
+  try{var d=await llm(Object.assign(common(),{step:"seg",src:src}));
+    cands=(d.json&&d.json.candidates)||[];
+    if(!cands.length)throw new Error("没有筛出候选");
+    chosen=null;renderCands();mark(1,"done");stat("bootState","筛出 "+cands.length+" 个候选，点一个锁定");
+  }catch(e){mark(1);stat("bootState","失败："+e.message,1);}
+  busy=false;
+}
+function renderCands(){
+  show("r1","<div class='cands'>"+cands.map(function(c,i){
+    return "<div class='cand"+(chosen===c?" sel":"")+"' onclick='lockCand("+i+")'><b>"+esc(c.title)+" <span style='color:var(--mute);font-weight:600;font-size:12px'>"+esc(c.page||"")+"</span></b><div class='why'>"+esc(c.reason||"")+"</div><div class='q'>"+esc(c.quote||"")+"</div></div>";
+  }).join("")+"</div>");
+}
+function lockCand(i){chosen=cands[i];renderCands();showLocked();save();stat("bootState","已锁定："+(chosen.title||"")+" · 可以拆 I 便签了");}
+function showLocked(){var el=document.querySelector("#s1 .locked");
+  if(!el){var d=document.createElement("div");d.className="locked";$("s1").insertBefore(d,$("r1"));}
+  document.querySelector("#s1 .locked").innerHTML="<b>🔒 已锁定片段："+esc(chosen.title||"")+" <span style='color:var(--mute);font-weight:600'>"+esc(chosen.page||"")+"</span></b><div class='q'>"+esc(chosen.quote||"")+"</div>";}
+function setManualSeg(){var t=$("manualTitle").value.trim(),q=$("manualQuote").value.trim();if(!q){alert("请粘贴原文");return;}
+  chosen={title:t||"手动片段",page:"",quote:q};cands=[];renderCands();showLocked();mark(1,"done");save();stat("bootState","已手动设定片段");}
+
+/* ===== 2 I ===== */
+async function doKw(){
+  if(guard(true))return;busy=true;spin("iStat","正在找关键词…");
+  try{var d=await llm(Object.assign(common(),{step:"kw",quote:chosen.quote,page:chosen.page}));
+    var j=d.json||{};$("kwInput").value=j.keywords||"";$("underInput").value=j.understanding||"";stat("iStat","已填入候选，可修改后生成 I 便签");
+  }catch(e){stat("iStat","失败："+e.message,1);}busy=false;
+}
+async function doI(){
+  if(guard(true))return;var kw=$("kwInput").value.trim(),under=$("underInput").value.trim();
+  if(!kw){show("r2","<div class='warn'>请先回答问题一：关键字词（可点「让 AI 帮我找候选」）</div>");return;}
+  if(!under){show("r2","<div class='warn'>请先回答问题二：你对这个片段的理解</div>");return;}
+  busy=true;spin("iStat","正在拆 I 便签…");mark(2,"run");
+  try{var d=await llm(Object.assign(common(),{step:"i",quote:chosen.quote,page:chosen.page,kw:kw,under:under}));
+    state.i=d.text;show("r2",md(state.i));mark(2,"done");stat("iStat","I 便签已生成");save();
+  }catch(e){mark(2);stat("iStat","失败："+e.message,1);}busy=false;
+}
+/* ===== 3 A1 / 4 A2 ===== */
+async function doA1(){
+  if(guard(true))return;var v=$("a1Input").value.trim();if(!v){show("r3","<div class='warn'>请先写你的真实旧事</div>");return;}
+  busy=true;spin("a1Stat","正在写 A1 便签…");mark(3,"run");
+  try{var d=await llm(Object.assign(common(),{step:"a1",quote:chosen.quote,a1:v}));state.a1=d.text;show("r3",md(state.a1));mark(3,"done");stat("a1Stat","A1 便签已生成");save();}
+  catch(e){mark(3);stat("a1Stat","失败："+e.message,1);}busy=false;
+}
+async function doA2(){
+  if(guard(true))return;var v=$("a2Input").value.trim();if(!v){show("r4","<div class='warn'>请先写你的真实未来场景</div>");return;}
+  busy=true;spin("a2Stat","正在写 A2 便签…");mark(4,"run");
+  try{var d=await llm(Object.assign(common(),{step:"a2",quote:chosen.quote,a2:v}));state.a2=d.text;show("r4",md(state.a2));mark(4,"done");stat("a2Stat","A2 便签已生成");save();}
+  catch(e){mark(4);stat("a2Stat","失败："+e.message,1);}busy=false;
+}
+/* ===== 5 互动 ===== */
+async function doInterHint(){
+  if(guard(true))return;busy=true;spin("interStat","正在给 3 个选项…");
+  try{var d=await llm(Object.assign(common(),{step:"interHint",quote:chosen.quote,page:chosen.page,i:state.i}));
+    var o=(d.json&&d.json.options)||[];
+    show("r5",o.length?"<ol>"+o.map(function(x){return"<li><b>"+esc(x.form)+"</b> · "+esc(x.purpose||"")+"<br><span style='color:var(--ink2);font-size:13px'>"+esc(x.brief||"")+"</span></li>";}).join("")+"</ol><div class='note'>挑一个方向，用自己的话填进上方输入框，再点「生成互动具体内容」。</div>":"<div class='warn'>没拿到选项，请重试</div>");
+    stat("interStat","已给 3 个选项");
+  }catch(e){stat("interStat","失败："+e.message,1);}busy=false;
+}
+async function doInter(){
+  if(guard(true))return;var wish=$("wishInput").value.trim();if(!wish){show("r5","<div class='warn'>请先写你想要的互动，或点「让 AI 给 3 个选项」</div>");return;}
+  busy=true;spin("interStat","正在生成互动…");mark(5,"run");
+  try{var d=await llm(Object.assign(common(),{step:"inter",quote:chosen.quote,page:chosen.page,i:state.i,wish:wish}));state.inter=d.text;show("r5",md(state.inter));mark(5,"done");stat("interStat","互动已生成");save();}
+  catch(e){mark(5);stat("interStat","失败："+e.message,1);}busy=false;
+}
+/* ===== 6 分享稿 ===== */
+async function doShare(){
+  if(guard(true))return;
+  if(!state.i||!state.a1||!state.a2){show("r6","<div class='warn'>请先完成步骤 2、3、4（I / A1 / A2 三张便签）。</div>");return;}
+  busy=true;spin("shareStat","正在整合分享稿…");mark(6,"run");
+  try{var d=await llm(Object.assign(common(),{step:"share",quote:chosen.quote,page:chosen.page,title:chosen.title,i:state.i,a1:state.a1,a2:state.a2,inter:state.inter||""}));
+    state.share=d.text;var parts=d.text.split("===PPTJSON===");
+    try{state.pptOutline=JSON.parse(parts[1].trim().replace(/```json|```/g,""));}catch(e){state.pptOutline=null;}
+    show("r6",md(parts[0]));mark(6,"done");stat("shareStat","已生成"+(state.pptOutline?"，PPT 大纲已就绪":"（PPT 大纲解析失败，可在步骤 7 手填）"));save();
+  }catch(e){mark(6);stat("shareStat","失败："+e.message,1);}busy=false;
+}
+async function doImportShare(){
+  var txt=$("shareInput").value.trim();if(!txt){alert("请先粘贴分享稿全文");return;}
+  if(busy)return;busy=true;spin("importStat","正在从分享稿提取 PPT 大纲…");
+  try{var d=await llm({step:"pptFromShare",book:$("book").value.trim()||"这本书",share:txt.slice(0,14000)});
+    state.share=txt;var o=null,parts=d.text.split("===PPTJSON===");
+    if(parts.length>1){try{o=JSON.parse(parts[1].trim().replace(/```json|```/g,""));}catch(e){}}
+    if(!o){var s=d.text.indexOf("{"),e2=d.text.lastIndexOf("}");if(s>=0&&e2>s){try{o=JSON.parse(d.text.slice(s,e2+1));}catch(e){}}}
+    if(!o)throw new Error("未能解析出 PPT 大纲");
+    state.pptOutline=o;renderPptPreview(o);stat("importStat","PPT 大纲已就绪（"+((o.slides||[]).length)+" 页），到步骤 7 生成文件");mark(6,"done");save();
+  }catch(e){stat("importStat","失败："+e.message,1);}busy=false;
+}
+
+/* ===== 7 PPT ===== */
+function pptKindOf(sl,idx,len){var k=(sl.kind||"").toLowerCase();if(k)return k;if(idx===0)return"cover";if(idx===len-1)return"thanks";if(idx===1)return"intro";if(idx===2)return"quote";return"body";}
+function pptVisLen(s){var t=String(s==null?"":s).replace(/^\s*##\s*/,"").replace(/\*\*/g,""),n=0;for(var i=0;i<t.length;i++)n+=(t.charCodeAt(i)<128?0.55:1);return n;}
+function pptRows(sl,kind){
+  var all=(sl.lines||[]).map(function(x){return String(x==null?"":x);}).filter(function(x){return x.replace(/\s/g,"")!=="";});
+  if(!all.length)return[["（此页暂无内容，请手动补充）"]];
+  var perPage=(kind==="i"||kind==="a2")?99:(kind==="quote"?8:7),limit=(kind==="i"||kind==="a2")?99999:300;
+  var chunks=[],cur=[],used=0;
+  all.forEach(function(l){var v=pptVisLen(l);if(cur.length&&(used+v>limit||cur.length>=perPage)){chunks.push(cur);cur=[];used=0;}cur.push(l);used+=v;});
+  if(cur.length)chunks.push(cur);
+  if(chunks.length>1&&chunks[chunks.length-1].length<2&&chunks[chunks.length-2].length>3)chunks[chunks.length-1].unshift(chunks[chunks.length-2].pop());
+  return chunks;
+}
+function runs(line,dark){ /* ## 核心行 / **加粗** → pptx 文本段 */
+  var core=/^\s*##\s*/.test(line),t=String(line).replace(/^\s*##\s*/,""),parts=t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  return parts.map(function(p){var b=/^\*\*[^*]+\*\*$/.test(p);
+    return{text:p.replace(/\*\*/g,""),options:{bold:b||core,color:(b?(dark?PPT_C.CREAM:PPT_C.RED):(core?(dark?PPT_C.WHITE:PPT_C.INK):(dark?PPT_C.CREAM:PPT_C.MUTE))),breakLine:false}};});
+}
+function renderPptPreview(o){
+  var slides=(o&&o.slides)||[];if(!slides.length)return;
+  show("r7",slides.map(function(sl,idx){var k=pptKindOf(sl,idx,slides.length),dark=(k==="cover"||k==="thanks");
+    return "<div class='slide"+(dark?" dark":"")+"'><div class='t'>"+esc(sl.title||"")+"</div>"+(sl.lines||[]).map(function(l){return"<div class='l"+(/^\s*##/.test(l)?" core":"")+"'>"+esc(String(l).replace(/^\s*##\s*/,"")).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")+"</div>";}).join("")+"</div>";}).join(""));
+}
+function doPpt(){
+  var o=state.pptOutline,m=$("pptManual").value.trim();
+  if(m){try{o=JSON.parse(m.replace(/```json|```/g,""));}catch(e){stat("pptStat","手动大纲不是合法 JSON",1);return;}}
+  if(!o){stat("pptStat","还没有 PPT 大纲：请先生成分享稿（步骤 6），或在上方手动填写大纲",1);return;}
+  if(typeof PptxGenJS==="undefined"){stat("pptStat","PPT 组件未加载（检查网络）",1);return;}
+  spin("pptStat","正在生成 PPT…");mark(7,"run");
+  try{
+    var pptx=new PptxGenJS();pptx.layout="LAYOUT_16x9";pptx.author="三张便签工作台 · 小蛮腰·拆AI";pptx.title="拆书分享：《"+($("book").value.trim()||"这本书")+"》";
+    var SW=10,SH=5.625,src=o.slides||[];
+    var norm=[];src.forEach(function(sl,idx){var k=pptKindOf(sl,idx,src.length);if(k==="cover"||k==="thanks"){norm.push({kind:k,title:sl.title||"",lines:(sl.lines||[]).slice(0,3)});return;}
+      var ch=pptRows(sl,k);ch.forEach(function(c,i){var t=String(sl.title||"");if(ch.length>1)t+="（"+(i+1)+"/"+ch.length+"）";norm.push({kind:k,title:t,lines:c});});});
+    norm.forEach(function(sl){
+      var k=sl.kind,dark=(k==="cover"||k==="thanks"),s=pptx.addSlide();s.background={color:dark?PPT_C.DEEP:PPT_C.SOFT};
+      var all=sl.lines||[];
+      if(k==="cover"){
+        s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:0.34,h:SH,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
+        s.addShape(pptx.ShapeType.ellipse,{x:7.4,y:-1.5,w:4.2,h:4.2,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
+        s.addText("拆 书 分 享",{x:0.95,y:0.7,w:6,h:0.32,fontSize:11,color:PPT_C.GOLD,bold:true,charSpacing:6,fontFace:PPT_FONT});
+        s.addShape(pptx.ShapeType.rect,{x:0.95,y:1.15,w:0.62,h:0.055,fill:{color:PPT_C.GOLD},line:{color:PPT_C.GOLD}});
+        var book=String(sl.title||"").replace(/\*+/g,""),theme=String(all[0]||"").replace(/\*+/g,"");
+        var n=Math.max(1,Array.from(book).length),fs=Math.max(22,Math.min(38,Math.floor(16/n)));
+        s.addText(book,{x:0.95,y:1.45,w:6.2,h:1.2,fontSize:fs,bold:true,color:PPT_C.WHITE,fontFace:PPT_FONT,valign:"mid"});
+        s.addText(theme,{x:0.95,y:2.75,w:6.2,h:0.6,fontSize:14,color:PPT_C.CREAM,fontFace:PPT_FONT});
+        s.addText(all.slice(1,3).join("   ·   ").replace(/\*+/g,""),{x:0.95,y:4.6,w:6.2,h:0.4,fontSize:11,color:PPT_C.GOLD,fontFace:PPT_FONT});
+        return;
+      }
+      if(k==="thanks"){
+        s.addShape(pptx.ShapeType.rect,{x:0,y:2.4,w:SW,h:0.03,fill:{color:PPT_C.GOLD},line:{color:PPT_C.GOLD}});
+        s.addText(String(sl.title||"谢谢"),{x:0.5,y:2.55,w:9,h:0.9,fontSize:40,bold:true,color:PPT_C.WHITE,align:"center",fontFace:PPT_FONT});
+        s.addText(String(all[0]||"THANKS FOR YOUR ATTENTION"),{x:0.5,y:3.5,w:9,h:0.4,fontSize:12,color:PPT_C.CREAM,align:"center",charSpacing:4,fontFace:PPT_FONT});
+        return;
+      }
+      /* 内容页：标题 + 正文（核心行放大加粗、**加粗**标红） */
+      var tn=Math.max(1,Array.from(String(sl.title||"")).length),tfs=Math.max(16,Math.min(24,Math.floor(20/tn*1.0)));
+      s.addShape(pptx.ShapeType.rect,{x:0.6,y:0.5,w:0.1,h:0.4,fill:{color:PPT_C.RED},line:{color:PPT_C.RED}});
+      s.addText(String(sl.title||""),{x:0.82,y:0.45,w:8.6,h:0.5,fontSize:tfs,bold:true,color:PPT_C.INK,fontFace:PPT_FONT,valign:"mid"});
+      s.addShape(pptx.ShapeType.rect,{x:0.6,y:1.05,w:8.8,h:0.012,fill:{color:PPT_C.LINE},line:{color:PPT_C.LINE}});
+      var total=all.reduce(function(n,l){return n+pptVisLen(l);},0)+all.length*8;
+      var fs=Math.max(11,Math.min(18,Math.floor(300/Math.max(1,total/8))));
+      var runsAll=[];all.forEach(function(l,i){runs(l,false).forEach(function(r){runsAll.push(r);});if(i<all.length-1)runsAll.push({text:"\n",options:{breakLine:true}});});
+      s.addText(runsAll,{x:0.7,y:1.25,w:8.6,h:4.0,fontSize:fs,color:PPT_C.MUTE,fontFace:PPT_FONT,valign:"top",lineSpacingMultiple:1.25});
+    });
+    pptx.writeFile({fileName:"拆书分享.pptx"}).then(function(blob){
+      pptBlob=blob;pptFileName="拆书分享-"+($("book").value.trim()||"这本书")+".pptx";
+      $("btnSave").style.display="inline-flex";mark(7,"done");stat("pptStat","PPT 已生成（"+norm.length+" 页），点右侧下载");renderPptPreview(o);
+    });
+  }catch(e){mark(7);stat("pptStat","失败："+(e&&e.message||e),1);}
+}
+function pptSave(){if(!pptBlob)return;var a=document.createElement("a");a.href=URL.createObjectURL(pptBlob);a.download=pptFileName;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+
+/* ===== 步骤条 ===== */
+function renderTabs(){$("tabs").innerHTML=STEP_NAMES.map(function(n,i){return "<div class='step-tab' id='tab"+(i+1)+"' onclick=\"document.getElementById('s"+(i+1)+"').scrollIntoView({behavior:'smooth',block:'start'})\"><span class='n'>"+(i+1)+"</span>"+n+"</div>";}).join("");}
+renderTabs();restore();
+</script>
+</body>
+</html>
