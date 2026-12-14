@@ -81,7 +81,9 @@ function coverFor(b) {
 }
 
 // ── 轻索引：列表页消费面（id/title/author/translator/tags/image/memCount），详情字段全在 books/<id>.json
-const index = books.map(b => ({
+// memCount 必须用本批真实拆页数（主循环里回写 b.memCount），不可透传上游抓取值——
+// 上游 books.json 的 memCount 有 634 本有拆页却记 0、另有书记 24 却无拆页；故 index 在主循环之后构造。
+const makeIndex = () => books.map(b => ({
   id: b.id,
   title: b.title,
   author: b.author,
@@ -162,12 +164,15 @@ for (const b of books) {
   })
   if (memoirs.length > 0) booksWithMemoirs++
   totalMemoirs += memoirs.length
+  // 回写真实拆页数：上游 memCount 不可信（有书记 0 却有拆页、有书记 24 却无拆页）
+  b.memCount = memoirs.length
   const bookFull = { ...bookMeta(b), intro: stripHtml(b.intro) }
   const payload = { book: bookFull, memoirs }
   writeFileSync(resolve(OUT, 'books', `${b.id}.json`), JSON.stringify(payload))
   if (topBooks.length < TOP_N) topBooks.push(payload)
 }
 
+const index = makeIndex()
 const indexJson = JSON.stringify(index)
 writeFileSync(resolve(OUT, 'index.json'), indexJson)
 writeGz(resolve(OUT, 'index.json.gz'), index)

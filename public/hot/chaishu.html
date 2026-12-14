@@ -524,11 +524,11 @@ function pickSearch(){
   var q=($("pickQ").value||"").trim().toLowerCase();
   var list=!q?HOT:HOT.filter(function(b){return ((b.title||"")+" "+(b.author||"")+" "+(b.tags||"")).toLowerCase().indexOf(q)>=0;});
   $("pickBooks").innerHTML=list.length?list.slice(0,60).map(function(b,i){
-    return "<div class='bk' onclick='openBook("+i+",$('pickQ').value)'><img loading='lazy' src='"+esc(b.image||"")+"' alt='' onerror='this.style.visibility=\"hidden\"'><div class='bi'><b>"+esc(b.title)+"</b><span>"+esc(b.author||"")+"</span></div><span class='mn'>"+(b.memCount||0)+" 个拆页</span></div>";
+    return "<div class='bk' onclick='openBook("+i+")'><img loading='lazy' src='"+esc(b.image||"")+"' alt='' onerror='this.style.visibility=\"hidden\"'><div class='bi'><b>"+esc(b.title)+"</b><span>"+esc(b.author||"")+"</span></div><span class='mn'>"+(b.memCount||0)+" 个拆页</span></div>";
   }).join("")+(list.length>60?"<div class='note'>仅显示前 60 本，可输入关键词缩小范围。</div>":""):"<div class='mstate'>没有匹配的书，换个关键词</div>";
   $("pickBooks").dataset.q=JSON.stringify(list.slice(0,60));
 }
-async function openBook(i,q){
+async function openBook(i){
   var list=JSON.parse($("pickBooks").dataset.q||"[]"),b=list[i];if(!b)return;
   pickBook=b;
   $("pickStep1").style.display="none";$("pickStep2").style.display="";

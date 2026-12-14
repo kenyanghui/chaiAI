@@ -160,8 +160,8 @@ export default function HotBooks() {
             <div className="text-3xl">📝</div>
             <div className="flex-1">
               <div className="text-[11px] font-semibold tracking-widest opacity-80 mb-1">自己动手拆一本 · 人机协作 RIA</div>
-              <div className="text-lg md:text-xl font-black">三张便签工作台 · 导入原书，自动出拆页，写出 I / A1 / A2，一键做成 PPT</div>
-              <div className="text-xs md:text-sm opacity-90 mt-1">原书只在本机解析不上传 · 先自己思考再 AI 润色 · 拆为己用</div>
+              <div className="text-lg md:text-xl font-black">三张便签工作台 · 上传原书，或直接从 1713 本拆页书里选，写出 I / A1 / A2，一键做成 PPT</div>
+              <div className="text-xs md:text-sm opacity-90 mt-1">原书只在本机解析不上传 · 站内拆页原文可直接锁定为片段 · 先自己思考再 AI 润色 · 拆为己用</div>
             </div>
             <span className="text-2xl group-hover:translate-x-1 transition-transform">→</span>
           </a>
