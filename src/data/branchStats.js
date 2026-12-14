@@ -4,6 +4,16 @@ export function provinceOfCity(city) {
   return CITY_TO_PROVINCE[city] || '其他'
 }
 
+export function isCertified(p) {
+  return !!(p.no3 || p.no2 || (Array.isArray(p.t) && p.t.some((t) => t.includes('讲师'))))
+}
+
+function levelOf(p) {
+  if (p.no3) return '三级'
+  if (p.no2) return '二级'
+  return '讲师'
+}
+
 export function overview(people) {
   let branches = new Set()
   let certified = 0
@@ -11,13 +21,15 @@ export function overview(people) {
   let level2 = 0
   let trainerTagged = 0
   let preparing = 0
+  let both = 0
   const provinces = new Set()
   for (const p of people) {
     if (p.r !== '筹备分舵') branches.add(p.r)
     if (p.r === '筹备分舵') preparing++
     const has3 = !!p.no3
     const has2 = !!p.no2
-    if (has3 || has2) certified++
+    if (has3 && has2) both++
+    if (isCertified(p)) certified++
     if (has3) level3++
     if (has2) level2++
     if (Array.isArray(p.t) && p.t.some((t) => t.includes('讲师'))) trainerTagged++
@@ -29,6 +41,8 @@ export function overview(people) {
     certified,
     level3,
     level2,
+    level2Only: level2 - both,
+    trainerOnly: certified - (level3 + level2 - both),
     trainerTagged,
     provinces: provinces.size,
     preparing,
@@ -42,7 +56,7 @@ export function provinceAgg(people) {
     if (!map.has(name)) map.set(name, { name, count: 0, trainers: 0, branches: new Set() })
     const row = map.get(name)
     row.count++
-    if (p.no3 || p.no2) row.trainers++
+    if (isCertified(p)) row.trainers++
     row.branches.add(p.r)
   }
   return [...map.values()].sort((a, b) => b.count - a.count)
@@ -50,16 +64,17 @@ export function provinceAgg(people) {
 
 export function trainerAgg(people) {
   return people
-    .filter((p) => p.no3 || p.no2)
+    .filter((p) => isCertified(p))
     .map((p) => ({
       name: p.n,
       branch: p.r,
       city: p.c,
-      level: p.no3 ? '三级' : '二级',
+      level: levelOf(p),
       tags: Array.isArray(p.t) ? p.t : [],
     }))
     .sort((a, b) => {
-      if (a.level !== b.level) return a.level === '三级' ? -1 : 1
+      const rank = { 三级: 0, 二级: 1, 讲师: 2 }
+      if (a.level !== b.level) return rank[a.level] - rank[b.level]
       return a.name.localeCompare(b.name, 'zh')
     })
 }
@@ -80,7 +95,7 @@ export function nearestBranches(people, province, limit = 6) {
     if (!map.has(p.r)) map.set(p.r, { name: p.r, count: 0, trainers: 0 })
     const row = map.get(p.r)
     row.count++
-    if (p.no3 || p.no2) row.trainers++
+    if (isCertified(p)) row.trainers++
   }
   return [...map.values()].sort((a, b) => b.count - a.count).slice(0, limit)
 }

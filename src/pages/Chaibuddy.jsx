@@ -522,7 +522,7 @@ export default function Chaibuddy() {
           {[
             { num: `${ov.total}+`, label: '拆书家名录' },
             { num: `${ov.branches}`, label: '个已成立分舵' },
-            { num: `${ov.certified}`, label: `位认证拆书家（三级 ${ov.level3} · 二级 ${ov.level2}）` },
+            { num: `${ov.certified}`, label: `位认证讲师（三级 ${ov.level3} · 二级 ${ov.level2Only} · 讲师 ${ov.trainerOnly}）` },
             { num: `${ov.provinces}`, label: '个省区市有组织' },
           ].map(c => (
             <div key={c.label} className="apple-card rounded-2xl p-5 text-center">

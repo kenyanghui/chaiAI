@@ -1,113 +1,125 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-const PROVINCES = [
-  { name: '新疆', x: 60, y: 150, w: 180, h: 150 },
-  { name: '西藏', x: 100, y: 320, w: 170, h: 110 },
-  { name: '青海', x: 230, y: 240, w: 110, h: 90 },
-  { name: '甘肃', x: 260, y: 130, w: 130, h: 80 },
-  { name: '内蒙古', x: 380, y: 90, w: 260, h: 80 },
-  { name: '宁夏', x: 330, y: 210, w: 45, h: 60 },
-  { name: '陕西', x: 380, y: 200, w: 70, h: 90 },
-  { name: '山西', x: 450, y: 200, w: 50, h: 80 },
-  { name: '河北', x: 500, y: 210, w: 70, h: 60 },
-  { name: '北京', x: 545, y: 185, w: 28, h: 24 },
-  { name: '天津', x: 578, y: 195, w: 22, h: 20 },
-  { name: '黑龙江', x: 660, y: 10, w: 150, h: 80 },
-  { name: '吉林', x: 680, y: 100, w: 70, h: 60 },
-  { name: '辽宁', x: 650, y: 170, w: 70, h: 55 },
-  { name: '山东', x: 520, y: 290, w: 75, h: 60 },
-  { name: '河南', x: 440, y: 300, w: 75, h: 60 },
-  { name: '江苏', x: 560, y: 330, w: 50, h: 50 },
-  { name: '安徽', x: 510, y: 360, w: 50, h: 55 },
-  { name: '上海', x: 615, y: 340, w: 22, h: 22 },
-  { name: '浙江', x: 570, y: 385, w: 45, h: 45 },
-  { name: '湖北', x: 440, y: 370, w: 75, h: 50 },
-  { name: '江西', x: 520, y: 420, w: 50, h: 55 },
-  { name: '湖南', x: 445, y: 425, w: 60, h: 60 },
-  { name: '四川', x: 280, y: 340, w: 90, h: 80 },
-  { name: '重庆', x: 370, y: 390, w: 40, h: 40 },
-  { name: '贵州', x: 365, y: 435, w: 55, h: 50 },
-  { name: '云南', x: 280, y: 450, w: 80, h: 100 },
-  { name: '广西', x: 420, y: 490, w: 70, h: 65 },
-  { name: '广东', x: 490, y: 490, w: 80, h: 55 },
-  { name: '福建', x: 585, y: 450, w: 50, h: 55 },
-  { name: '台湾', x: 650, y: 450, w: 35, h: 65 },
-  { name: '海南', x: 460, y: 580, w: 40, h: 35 },
-  { name: '香港', x: 545, y: 550, w: 18, h: 16 },
-  { name: '澳门', x: 520, y: 555, w: 16, h: 14 },
-]
+const LEVELS = ['#d6e6ff', '#a8ccf7', '#7fb3ef', '#3f8ee6', '#0071e3']
+const EMPTY = '#f2f2f5'
+const HOVER = '#004bbd'
 
-const LEVELS = ['#cfe3ff', '#a8ccf7', '#7fb3ef', '#4f97e8', '#0071e3']
-const EMPTY = '#e8e8ed'
+const SHORT = {
+  北京市: '北京', 天津市: '天津', 河北省: '河北', 山西省: '山西', 内蒙古自治区: '内蒙古',
+  辽宁省: '辽宁', 吉林省: '吉林', 黑龙江省: '黑龙江', 上海市: '上海', 江苏省: '江苏',
+  浙江省: '浙江', 安徽省: '安徽', 福建省: '福建', 江西省: '江西', 山东省: '山东',
+  河南省: '河南', 湖北省: '湖北', 湖南省: '湖南', 广东省: '广东', 广西壮族自治区: '广西',
+  海南省: '海南', 重庆市: '重庆', 四川省: '四川', 贵州省: '贵州', 云南省: '云南',
+  西藏自治区: '西藏', 陕西省: '陕西', 甘肃省: '甘肃', 青海省: '青海', 宁夏回族自治区: '宁夏',
+  新疆维吾尔自治区: '新疆', 台湾省: '台湾', 香港特别行政区: '香港', 澳门特别行政区: '澳门',
+}
+
+const LABEL_OFFSET = {
+  河北: [0, 12], 北京: [-4, -6], 天津: [8, 4], 上海: [10, -4], 香港: [14, 6], 澳门: [-10, 10],
+  江苏: [0, 4], 浙江: [4, -2], 宁夏: [0, -2], 海南: [0, 0], 台湾: [0, 0], 甘肃: [16, 0],
+  广东: [0, 10], 广西: [0, 4], 安徽: [0, 0], 河南: [0, 0], 山东: [6, -4], 辽宁: [10, -2],
+}
 
 function levelColor(value, max) {
-  if (value == null || value <= 0 || max <= 0) return EMPTY
+  if (!value || value <= 0 || max <= 0) return EMPTY
   const idx = Math.min(4, Math.floor((value / max) * 5))
   return LEVELS[idx]
 }
 
+function bboxOf(d) {
+  const nums = d.match(/-?\d+(\.\d+)?/g)
+  if (!nums) return null
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    const x = +nums[i], y = +nums[i + 1]
+    if (x < x0) x0 = x
+    if (y < y0) y0 = y
+    if (x > x1) x1 = x
+    if (y > y1) y1 = y
+  }
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }
+}
+
 export default function ChinaMap({ data = {}, onSelect, selected }) {
+  const [geo, setGeo] = useState(null)
   const [hovered, setHovered] = useState(null)
   const max = Math.max(0, ...Object.values(data).map(Number).filter((n) => Number.isFinite(n)))
 
+  useEffect(() => {
+    let alive = true
+    fetch('/geo/china-provinces.json')
+      .then((r) => r.json())
+      .then((g) => { if (alive) setGeo(g) })
+      .catch(() => { if (alive) setGeo({ w: 1000, h: 927, paths: {} }) })
+    return () => { alive = false }
+  }, [])
+
+  const shapes = useMemo(() => {
+    if (!geo) return []
+    return Object.entries(geo.paths).map(([full, d]) => {
+      const short = SHORT[full] || full
+      const bb = bboxOf(d[0])
+      const off = LABEL_OFFSET[short] || [0, 0]
+      return { full, short, d: d.join(''), bb, label: bb ? [bb.cx + off[0], bb.cy + off[1]] : null, isProvince: !!SHORT[full] }
+    })
+  }, [geo])
+
+  if (!geo) {
+    return (
+      <div className="w-full aspect-[1000/927] rounded-2xl bg-black/[.03] animate-pulse flex items-center justify-center text-sm text-[#86868b]">
+        地图加载中…
+      </div>
+    )
+  }
+
   return (
     <div className="relative w-full">
-      <p className="absolute left-0 top-0 text-xs text-gray-400">示意图 · 按省聚合，非精确边界</p>
-      <div className="absolute right-0 top-0 flex items-center gap-1 text-xs text-gray-500">
-        <span>少</span>
-        {LEVELS.map((c) => (
-          <span key={c} className="inline-block h-3 w-5 rounded-sm" style={{ backgroundColor: c }} />
-        ))}
-        <span>多</span>
-      </div>
-      <svg viewBox="0 0 1000 800" width="100%" className="h-auto" role="img" aria-label="中国各省人数分布示意图">
-        {PROVINCES.map((p) => {
-          const value = data[p.name] ?? 0
-          const isHover = hovered === p.name
-          const isSelected = selected === p.name
-          const fontSize = p.w < 40 ? 11 : p.w < 60 ? 12 : 13
-          const stroke = isSelected ? '#ff9500' : isHover ? '#00337a' : '#ffffff'
-          const strokeWidth = isSelected ? 3 : isHover ? 2 : 1
+      <svg viewBox={`0 0 ${geo.w} ${geo.h}`} width="100%" className="h-auto" role="img" aria-label="中国各省拆书家分布地图">
+        <defs>
+          <filter id="cm-shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="1.2" stdDeviation="1.2" floodColor="#0a2a5e" floodOpacity="0.18" />
+          </filter>
+        </defs>
+        {shapes.map((s) => {
+          const value = s.isProvince ? (data[s.short] ?? 0) : 0
+          const isHover = hovered === s.short
+          const isSelected = selected === s.short
+          const fill = s.isProvince ? levelColor(value, max) : EMPTY
+          const stroke = isSelected ? '#ff9500' : isHover ? HOVER : '#ffffff'
+          const sw = isSelected ? 2.6 : isHover ? 1.6 : 0.9
+          const small = s.bb && (s.bb.w < 26 || s.bb.h < 22)
+          const fs = small ? 10.5 : s.bb && s.bb.w > 90 ? 13 : 11.5
           return (
             <g
-              key={p.name}
-              role="button"
-              tabIndex={0}
-              aria-label={`${p.name} ${value}人`}
-              onClick={() => onSelect && onSelect(p.name)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && onSelect) onSelect(p.name)
-              }}
-              onMouseEnter={() => setHovered(p.name)}
-              onMouseLeave={() => setHovered(null)}
-              style={{ cursor: 'pointer', outline: 'none' }}
+              key={s.full}
+              role={s.isProvince ? 'button' : undefined}
+              tabIndex={s.isProvince ? 0 : undefined}
+              aria-label={s.isProvince ? `${s.short} ${value}人` : undefined}
+              onClick={s.isProvince && onSelect ? () => onSelect(s.short) : undefined}
+              onKeyDown={s.isProvince && onSelect ? (e) => { if (e.key === 'Enter') onSelect(s.short) } : undefined}
+              onMouseEnter={s.isProvince ? () => setHovered(s.short) : undefined}
+              onMouseLeave={s.isProvince ? () => setHovered(null) : undefined}
+              style={{ cursor: s.isProvince ? 'pointer' : 'default', outline: 'none' }}
             >
-              <title>{`${p.name} ${value}人`}</title>
-              <rect
-                x={p.x}
-                y={p.y}
-                width={p.w}
-                height={p.h}
-                rx={8}
-                fill={levelColor(value, max)}
-                stroke={stroke}
-                strokeWidth={strokeWidth}
-              />
-              <text
-                x={p.x + p.w / 2}
-                y={p.y + p.h / 2}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize={fontSize}
-                fill="#1d1d1f"
-                style={{ pointerEvents: 'none', userSelect: 'none' }}
-              >
-                {p.name}
-              </text>
+              {s.isProvince && <title>{`${s.short} ${value}人`}</title>}
+              <path d={s.d} fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" filter={isHover || isSelected ? 'url(#cm-shadow)' : undefined} style={{ transition: 'fill .18s, stroke .18s' }} />
+              {s.isProvince && s.label && (
+                <text x={s.label[0]} y={s.label[1]} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight={isSelected ? 700 : 500} fill={value > 0 ? '#0b2a55' : '#9a9aa0'} style={{ pointerEvents: 'none', userSelect: 'none', paintOrder: 'stroke', stroke: '#fff', strokeWidth: 2.2 }}>
+                  {s.short}
+                </text>
+              )}
             </g>
           )
         })}
       </svg>
+      <div className="mt-2 flex items-center justify-between text-[11px] text-[#86868b]">
+        <span>数据来源：拆书帮公开拆书家名录 · 按省聚合</span>
+        <span className="flex items-center gap-1.5">
+          少
+          {LEVELS.map((c) => (<span key={c} className="inline-block h-2.5 w-5 rounded-sm" style={{ backgroundColor: c }} />))}
+          多
+        </span>
+      </div>
     </div>
   )
 }

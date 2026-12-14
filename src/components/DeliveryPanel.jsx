@@ -111,7 +111,7 @@ export default function DeliveryPanel({ province, trainers, branches, onReset })
       </section>
 
       <p className="mt-6 text-[11px] leading-relaxed text-black/50 border-t border-black/[.06] pt-4">
-        认证口径：三级 / 二级拆书家（通过拆书帮官方过级）。AI 课程就近交付由当地分舵与认证拆书家支持，具体排期以分舵公告为准。
+        认证口径：三级 / 二级拆书家（通过拆书帮官方过级）及名录中标注「培训讲师」的拆书家。AI 课程就近交付由当地分舵与认证讲师支持，具体排期以分舵公告为准。
       </p>
     </section>
   )
